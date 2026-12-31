@@ -43,6 +43,9 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Human-readable name this bot uses.")]
 		public readonly string Name = null;
 
+		[Desc("Lobby dropdown heading this bot is listed under. Bots without one are listed under Bots.")]
+		public readonly string Category = null;
+
 		[Desc("gRPC port for the RL agent to connect to.")]
 		public readonly int Port = 9999;
 

@@ -73,18 +73,31 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			};
 
 			var bots = new List<SlotDropDownOption>();
+			var categorizedBots = new SortedDictionary<string, List<SlotDropDownOption>>();
 			if (slot.AllowBots)
 			{
 				foreach (var b in map.PlayerActorInfo.TraitInfos<IBotInfo>())
 				{
 					var botController = orderManager.LobbyInfo.Clients.FirstOrDefault(c => c.IsAdmin);
-					bots.Add(new SlotDropDownOption(map.GetMessage(b.Name),
+					var option = new SlotDropDownOption(map.GetMessage(b.Name),
 						$"slot_bot {slot.PlayerReference} {botController.Index} {b.Type}",
-						() => client != null && client.Bot == b.Type));
+						() => client != null && client.Bot == b.Type);
+
+					if (b is ExternalBotBridgeInfo { Category: not null } external)
+					{
+						if (!categorizedBots.TryGetValue(external.Category, out var categoryBots))
+							categorizedBots[external.Category] = categoryBots = new List<SlotDropDownOption>();
+
+						categoryBots.Add(option);
+					}
+					else
+						bots.Add(option);
 				}
 			}
 
 			options.Add(bots.Count > 0 ? FluentProvider.GetMessage(Bots) : FluentProvider.GetMessage(BotsDisabled), bots);
+			foreach (var category in categorizedBots)
+				options.Add(category.Key, category.Value);
 
 			ScrollItemWidget SetupItem(SlotDropDownOption o, ScrollItemWidget itemTemplate)
 			{
