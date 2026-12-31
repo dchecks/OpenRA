@@ -379,16 +379,9 @@ namespace OpenRA.Mods.Common.Traits
 			SessionStates[sessionId] = new SessionState(orderManager, world);
 
 			// 8. Find the ExternalBotBridge
-			ExternalBotBridge bridge = null;
-			foreach (var player in world.Players)
-			{
-				var b = player.PlayerActor.TraitOrDefault<ExternalBotBridge>();
-				if (b != null && b.IsEnabled)
-				{
-					bridge = b;
-					break;
-				}
-			}
+			var bridge = world.Players
+				.SelectMany(player => player.PlayerActor.TraitsImplementing<ExternalBotBridge>())
+				.FirstOrDefault(b => b.IsEnabled);
 
 			if (bridge == null)
 			{
