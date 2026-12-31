@@ -742,11 +742,11 @@ namespace OpenRA
 					if (ModData != null && ModData.CursorProvider != null)
 					{
 						if (HideCursor)
-							Cursor.SetCursor(null);
+							Cursor?.SetCursor(null);
 						else
 						{
-							Cursor.SetCursor(Ui.Root.GetCursorOuter(Viewport.LastMousePos) ?? "default");
-							Cursor.Render(Renderer);
+							Cursor?.SetCursor(Ui.Root.GetCursorOuter(Viewport.LastMousePos) ?? "default");
+							Cursor?.Render(Renderer);
 						}
 					}
 				}
