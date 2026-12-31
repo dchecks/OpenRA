@@ -68,11 +68,12 @@ namespace OpenRA
 		public readonly IReadOnlyPackage Package;
 		public readonly ModMetadata Metadata;
 		public string[] Rules { get; private set; }
+		public string[] FluentMessages { get; private set; }
 
 		public readonly string[]
 			ServerTraits,
 			Sequences, ModelSequences, Cursors, Chrome, ChromeLayout,
-			Weapons, Voices, Notifications, Music, FluentMessages, TileSets,
+			Weapons, Voices, Notifications, Music, TileSets,
 			ChromeMetrics, MapCompatibility, Missions, Hotkeys;
 
 		public readonly IReadOnlyDictionary<string, string> MapFolders;
@@ -197,11 +198,17 @@ namespace OpenRA
 				CursorSheetSize = FieldLoader.GetValue<int>("CursorSheetSize", entry.Value);
 		}
 
-		public void ResolveOptionalRules(IReadOnlyFileSystem fileSystem)
+		public void ResolveOptionalFiles(IReadOnlyFileSystem fileSystem)
 		{
-			Rules = Rules
-				.Where(r => !r.StartsWith('~') || fileSystem.Exists(r[1..]))
-				.Select(r => r.TrimStart('~'))
+			Rules = ResolveOptional(Rules, fileSystem);
+			FluentMessages = ResolveOptional(FluentMessages, fileSystem);
+		}
+
+		static string[] ResolveOptional(string[] files, IReadOnlyFileSystem fileSystem)
+		{
+			return files
+				.Where(f => !f.StartsWith('~') || fileSystem.Exists(f[1..]))
+				.Select(f => f.TrimStart('~'))
 				.ToArray();
 		}
 
