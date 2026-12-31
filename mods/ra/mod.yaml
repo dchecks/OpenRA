@@ -74,6 +74,7 @@ Rules:
 	ra|rules/misc.yaml
 	ra|rules/ai.yaml
 	ra|rules/rl-bot.yaml
+	~ra|rules/lobby-bots.yaml
 	ra|rules/player.yaml
 	ra|rules/palettes.yaml
 	ra|rules/world.yaml

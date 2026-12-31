@@ -62,6 +62,7 @@ namespace OpenRA
 			FieldLoader.Load(FileSystemLoader, Manifest.FileSystem);
 			FileSystemLoader.Mount(ModFiles, ObjectCreator);
 			ModFiles.TrimExcess();
+			Manifest.ResolveOptionalRules(DefaultFileSystem);
 
 			Manifest.LoadCustomData(ObjectCreator);
 

@@ -67,8 +67,10 @@ namespace OpenRA
 		public readonly string Id;
 		public readonly IReadOnlyPackage Package;
 		public readonly ModMetadata Metadata;
+		public string[] Rules { get; private set; }
+
 		public readonly string[]
-			Rules, ServerTraits,
+			ServerTraits,
 			Sequences, ModelSequences, Cursors, Chrome, ChromeLayout,
 			Weapons, Voices, Notifications, Music, FluentMessages, TileSets,
 			ChromeMetrics, MapCompatibility, Missions, Hotkeys;
@@ -193,6 +195,14 @@ namespace OpenRA
 
 			if (yaml.TryGetValue("CursorSheetSize", out entry))
 				CursorSheetSize = FieldLoader.GetValue<int>("CursorSheetSize", entry.Value);
+		}
+
+		public void ResolveOptionalRules(IReadOnlyFileSystem fileSystem)
+		{
+			Rules = Rules
+				.Where(r => !r.StartsWith('~') || fileSystem.Exists(r[1..]))
+				.Select(r => r.TrimStart('~'))
+				.ToArray();
 		}
 
 		public void LoadCustomData(ObjectCreator oc)
