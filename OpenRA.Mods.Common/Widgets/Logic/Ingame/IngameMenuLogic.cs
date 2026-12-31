@@ -28,6 +28,21 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		const string AbortMission = "menu-ingame.abort";
 
 		[FluentReference]
+		const string QuitDesktopButton = "menu-ingame.quit-desktop";
+
+		[FluentReference]
+		const string QuitDesktopTitle = "dialog-quit-desktop.title";
+
+		[FluentReference]
+		const string QuitDesktopPrompt = "dialog-quit-desktop.prompt";
+
+		[FluentReference]
+		const string QuitDesktopAccept = "dialog-quit-desktop.confirm";
+
+		[FluentReference]
+		const string QuitDesktopCancel = "dialog-quit-desktop.cancel";
+
+		[FluentReference]
 		const string LeaveMissionTitle = "dialog-leave-mission.title";
 
 		[FluentReference]
@@ -168,6 +183,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var buttonHandlers = new Dictionary<string, Action>
 			{
 				{ "ABORT_MISSION", CreateAbortMissionButton },
+				{ "QUIT_DESKTOP", CreateQuitDesktopButton },
 				{ "BACK_TO_EDITOR", CreateBackToEditorButton },
 				{ "RESTART", CreateRestartButton },
 				{ "SURRENDER", CreateSurrenderButton },
@@ -333,6 +349,26 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					confirmText: LeaveMissionAccept,
 					onCancel: ShowMenu,
 					cancelText: LeaveMissionCancel);
+			};
+		}
+
+		void CreateQuitDesktopButton()
+		{
+			if (world.Type != WorldType.Regular)
+				return;
+
+			var button = AddButton("QUIT_DESKTOP", QuitDesktopButton);
+			button.OnClick = () =>
+			{
+				hideMenu = true;
+
+				ConfirmationDialogs.ButtonPrompt(modData,
+					title: QuitDesktopTitle,
+					text: QuitDesktopPrompt,
+					onConfirm: () => { leaving = true; Game.Exit(); },
+					confirmText: QuitDesktopAccept,
+					onCancel: ShowMenu,
+					cancelText: QuitDesktopCancel);
 			};
 		}
 

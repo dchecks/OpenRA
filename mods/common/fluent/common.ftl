@@ -222,11 +222,18 @@ menu-ingame =
     .resume = Resume
     .save-map = Save Map
     .exit-map = Exit Map Editor
+    .quit-desktop = Quit to Desktop
 
 dialog-leave-mission =
     .title = Leave Mission
     .prompt = Leave this game and return to the menu?
     .confirm = Leave
+    .cancel = Stay
+
+dialog-quit-desktop =
+    .title = Quit to Desktop
+    .prompt = Leave this game and close OpenRA?
+    .confirm = Quit
     .cancel = Stay
 
 dialog-restart-mission =
