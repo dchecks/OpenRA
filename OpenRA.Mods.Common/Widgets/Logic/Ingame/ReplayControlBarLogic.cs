@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using OpenRA.Network;
 using OpenRA.Widgets;
 
@@ -33,70 +34,75 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		{
 			if (world.IsReplay)
 			{
-				var container = widget.Get("REPLAY_PLAYER");
 				var connection = (ReplayConnection)orderManager.Connection;
 				var replayNetTicks = connection.TickCount;
-
-				var background = widget.Parent.GetOrNull("OBSERVER_CONTROL_BG");
-				if (background != null)
-					background.Bounds.Height += container.Bounds.Height;
-
-				container.Visible = true;
-				var speed = PlaybackSpeed.Regular;
 				var originalTimestep = world.Timestep;
 
 				// Disable controls once the replay reaches the end.
-				bool IsWidgetDisabled() => orderManager.NetFrameNumber >= replayNetTicks;
+				SetupControls(widget,
+					() => orderManager.NetFrameNumber >= replayNetTicks,
+					() => world.ReplayTimestep == 0,
+					() => world.ReplayTimestep = 0,
+					multiplier => world.ReplayTimestep = (int)Math.Ceiling(originalTimestep * multiplier),
+					multiplier =>
+					{
+						if (world.ReplayTimestep != 0)
+							world.ReplayTimestep = (int)Math.Ceiling(originalTimestep * multiplier);
+					});
+			}
+			else if (IsBotsOnlySpectatedGame(world, orderManager))
+			{
+				SetupControls(widget,
+					() => world.IsGameOver,
+					() => world.Paused,
+					() => world.SetPauseState(true),
+					_ => world.SetPauseState(false),
+					world.SetTickScale);
+			}
+		}
 
-				var pauseButton = widget.Get<ButtonWidget>("BUTTON_PAUSE");
-				pauseButton.IsVisible = () => world.ReplayTimestep != 0 && !IsWidgetDisabled();
-				pauseButton.OnClick = () => world.ReplayTimestep = 0;
+		static bool IsBotsOnlySpectatedGame(World world, OrderManager orderManager)
+		{
+			return world.LocalPlayer == null
+				&& world.Players.All(p => !p.Playable || p.IsBot)
+				&& orderManager.LobbyInfo.Clients.Count(c => c.Bot == null) == 1;
+		}
 
-				var playButton = widget.Get<ButtonWidget>("BUTTON_PLAY");
-				playButton.IsVisible = () => world.ReplayTimestep == 0 || IsWidgetDisabled();
-				playButton.OnClick = () => world.ReplayTimestep = (int)Math.Ceiling(originalTimestep * multipliers[speed]);
-				playButton.IsDisabled = IsWidgetDisabled;
+		void SetupControls(Widget widget, Func<bool> isDisabled, Func<bool> isPaused, Action pause, Action<float> play, Action<float> changeSpeed)
+		{
+			var container = widget.Get("REPLAY_PLAYER");
+			var background = widget.Parent.GetOrNull("OBSERVER_CONTROL_BG");
+			if (background != null)
+				background.Bounds.Height += container.Bounds.Height;
 
-				var slowButton = widget.Get<ButtonWidget>("BUTTON_SLOW");
-				slowButton.IsHighlighted = () => speed == PlaybackSpeed.Slow;
-				slowButton.IsDisabled = IsWidgetDisabled;
-				slowButton.OnClick = () =>
+			container.Visible = true;
+			var speed = PlaybackSpeed.Regular;
+
+			var pauseButton = widget.Get<ButtonWidget>("BUTTON_PAUSE");
+			pauseButton.IsVisible = () => !isPaused() && !isDisabled();
+			pauseButton.OnClick = pause;
+
+			var playButton = widget.Get<ButtonWidget>("BUTTON_PLAY");
+			playButton.IsVisible = () => isPaused() || isDisabled();
+			playButton.OnClick = () => play(multipliers[speed]);
+			playButton.IsDisabled = isDisabled;
+
+			void SetupSpeedButton(string name, PlaybackSpeed buttonSpeed)
+			{
+				var button = widget.Get<ButtonWidget>(name);
+				button.IsHighlighted = () => speed == buttonSpeed;
+				button.IsDisabled = isDisabled;
+				button.OnClick = () =>
 				{
-					speed = PlaybackSpeed.Slow;
-					if (world.ReplayTimestep != 0)
-						world.ReplayTimestep = (int)Math.Ceiling(originalTimestep * multipliers[speed]);
-				};
-
-				var normalSpeedButton = widget.Get<ButtonWidget>("BUTTON_REGULAR");
-				normalSpeedButton.IsHighlighted = () => speed == PlaybackSpeed.Regular;
-				normalSpeedButton.IsDisabled = IsWidgetDisabled;
-				normalSpeedButton.OnClick = () =>
-				{
-					speed = PlaybackSpeed.Regular;
-					if (world.ReplayTimestep != 0)
-						world.ReplayTimestep = (int)Math.Ceiling(originalTimestep * multipliers[speed]);
-				};
-
-				var fastButton = widget.Get<ButtonWidget>("BUTTON_FAST");
-				fastButton.IsHighlighted = () => speed == PlaybackSpeed.Fast;
-				fastButton.IsDisabled = IsWidgetDisabled;
-				fastButton.OnClick = () =>
-				{
-					speed = PlaybackSpeed.Fast;
-					if (world.ReplayTimestep != 0)
-						world.ReplayTimestep = (int)Math.Ceiling(originalTimestep * multipliers[speed]);
-				};
-
-				var maximumButton = widget.Get<ButtonWidget>("BUTTON_MAXIMUM");
-				maximumButton.IsHighlighted = () => speed == PlaybackSpeed.Maximum;
-				maximumButton.IsDisabled = IsWidgetDisabled;
-				maximumButton.OnClick = () =>
-				{
-					speed = PlaybackSpeed.Maximum;
-					if (world.ReplayTimestep != 0)
-						world.ReplayTimestep = (int)Math.Ceiling(originalTimestep * multipliers[speed]);
+					speed = buttonSpeed;
+					changeSpeed(multipliers[speed]);
 				};
 			}
+
+			SetupSpeedButton("BUTTON_SLOW", PlaybackSpeed.Slow);
+			SetupSpeedButton("BUTTON_REGULAR", PlaybackSpeed.Regular);
+			SetupSpeedButton("BUTTON_FAST", PlaybackSpeed.Fast);
+			SetupSpeedButton("BUTTON_MAXIMUM", PlaybackSpeed.Maximum);
 		}
 	}
 }

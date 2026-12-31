@@ -379,6 +379,12 @@ namespace OpenRA.Mods.Common.Traits
 			Log.Write("rl-bridge", $"Session {episodeId} deactivated");
 		}
 
+		void EndFastForward()
+		{
+			if (!lobbyGame)
+				world.SetTickScale(1.0f);
+		}
+
 		void IBot.QueueOrder(Order order)
 		{
 			orders.Enqueue(order);
@@ -416,7 +422,7 @@ namespace OpenRA.Mods.Common.Traits
 
 					pendingAdvanceResult = null;
 					pendingFastAdvanceTarget = 0;
-					world.SetTickScale(1.0f);
+					EndFastForward();
 				}
 
 				if (MultiSessionMode)
@@ -457,7 +463,7 @@ namespace OpenRA.Mods.Common.Traits
 					connLostTcs.TrySetCanceled();
 					pendingAdvanceResult = null;
 					pendingFastAdvanceTarget = 0;
-					world.SetTickScale(1.0f);
+					EndFastForward();
 				}
 
 				if (MultiSessionMode)
@@ -513,7 +519,7 @@ namespace OpenRA.Mods.Common.Traits
 			// Check if fast-forward target tick has been reached (or interrupted)
 			if (pendingFastAdvanceTarget > 0 && world.WorldTick >= pendingFastAdvanceTarget)
 			{
-				world.SetTickScale(1.0f);
+				EndFastForward();
 				var reason = pendingInterruptReason;
 				if (reason != null)
 					Log.Write("rl-bridge", $"Fast-forward interrupted at tick {world.WorldTick} by [{reason}]");
