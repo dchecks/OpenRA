@@ -12,6 +12,8 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Channels;
@@ -22,6 +24,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using OpenRA.Mods.Common.LoadScreens;
 using OpenRA.Traits;
 using RLProto = OpenRA.Mods.Common.RL;
 
@@ -53,7 +56,7 @@ namespace OpenRA.Mods.Common.Traits
 		public override object Create(ActorInitializer init) { return new ExternalBotBridge(this, init); }
 	}
 
-	public sealed class ExternalBotBridge : ITick, IBot, INotifyCreated
+	public sealed class ExternalBotBridge : ITick, IBot, INotifyCreated, INotifyActorDisposing
 	{
 		/// <summary>
 		/// Thread-safe session registry. In multi-session mode, multiple bridges
@@ -115,6 +118,11 @@ namespace OpenRA.Mods.Common.Traits
 
 		volatile bool agentConnected;
 		bool connectionLostHandled;
+
+		// True when a person started this game from the lobby (not the RL harness via Launch.Bots or multi-session).
+		// Lobby games start their own agent process, run in real time and never exit the game process.
+		bool lobbyGame;
+		Process agentProcess;
 
 		// Fast-forward: when > 0, game runs at max speed until this tick is reached.
 		// Volatile: written by gRPC thread in RequestFastAdvance, read by game thread in Tick.
@@ -256,23 +264,31 @@ namespace OpenRA.Mods.Common.Traits
 			// Register in the session registry
 			Sessions[episodeId] = this;
 
-			// Pause game until RL agent connects (gives LLM time to plan)
-			if (MultiSessionMode)
+			lobbyGame = !MultiSessionMode && Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && string.IsNullOrEmpty(launch.Bots);
+			Log.Write("rl-bridge", $"{episodeId}: ExternalBotBridge activated for player {p.InternalName} type={info.Type} lobbyGame={lobbyGame}");
+
+			if (lobbyGame && !StartAgentProcess())
 			{
-				// In multi-session mode, use SetLocalPauseState to avoid queuing
-				// a PauseGame Order that would re-pause during the first tick.
-				world.SetLocalPauseState(true);
+				Log.Write("rl-bridge", $"{episodeId}: Game not paused reason=agent_not_started");
 			}
 			else
 			{
-				// In single-session mode, use SetPauseState so the pause order
-				// is recorded in the replay for correct playback.
-				world.SetPauseState(true);
+				// Pause game until RL agent connects (gives LLM time to plan)
+				if (MultiSessionMode)
+				{
+					// In multi-session mode, use SetLocalPauseState to avoid queuing
+					// a PauseGame Order that would re-pause during the first tick.
+					world.SetLocalPauseState(true);
+				}
+				else
+				{
+					// In single-session mode, use SetPauseState so the pause order
+					// is recorded in the replay for correct playback.
+					world.SetPauseState(true);
+				}
+
+				Log.Write("rl-bridge", $"{episodeId}: Game paused — waiting for RL agent to connect");
 			}
-
-			Log.Write("rl-bridge", "Game paused — waiting for RL agent to connect");
-
-			Log.Write("rl-bridge", $"ExternalBotBridge activated for player {p.InternalName}, session {episodeId}");
 
 			// In single-session (legacy) mode, start gRPC server from here
 			if (!MultiSessionMode)
@@ -289,6 +305,56 @@ namespace OpenRA.Mods.Common.Traits
 				};
 				thread.Start();
 			}
+		}
+
+		bool StartAgentProcess()
+		{
+			var executable = Path.GetFullPath(Path.Combine(Platform.EngineDir, "..", ".venv", "bin", "openra-rl"));
+			var startInfo = new ProcessStartInfo(executable)
+			{
+				UseShellExecute = false,
+				RedirectStandardOutput = true,
+				RedirectStandardError = true,
+			};
+			startInfo.ArgumentList.Add("attach");
+			startInfo.ArgumentList.Add(info.Type);
+			startInfo.ArgumentList.Add("--session");
+			startInfo.ArgumentList.Add(episodeId);
+
+			Log.Write("rl-bridge", $"{episodeId}: Starting agent {executable} type={info.Type}");
+			try
+			{
+				var process = new Process { StartInfo = startInfo };
+				process.OutputDataReceived += (_, e) => { if (e.Data != null) Log.Write("rl-agent", $"{episodeId}: {e.Data}"); };
+				process.ErrorDataReceived += (_, e) => { if (e.Data != null) Log.Write("rl-agent", $"{episodeId}: {e.Data}"); };
+				process.Start();
+				process.BeginOutputReadLine();
+				process.BeginErrorReadLine();
+				agentProcess = process;
+				Log.Write("rl-bridge", $"{episodeId}: Started agent pid={process.Id}");
+				return true;
+			}
+			catch (Exception e)
+			{
+				Log.Write("rl-bridge", $"{episodeId}: Failed to start agent {executable}: {e.Message}");
+				return false;
+			}
+		}
+
+		void INotifyActorDisposing.Disposing(Actor self)
+		{
+			if (!lobbyGame)
+				return;
+
+			if (agentProcess != null && !agentProcess.HasExited)
+			{
+				Log.Write("rl-bridge", $"{episodeId}: Stopping agent pid={agentProcess.Id} reason=world_disposed");
+				agentProcess.Kill(true);
+			}
+			else
+				Log.Write("rl-bridge", $"{episodeId}: Agent not running, nothing to stop");
+
+			Deactivate();
 		}
 
 		/// <summary>
@@ -352,6 +418,11 @@ namespace OpenRA.Mods.Common.Traits
 					// In multi-session mode, just deactivate — don't exit the process
 					Deactivate();
 				}
+				else if (lobbyGame)
+				{
+					// Lobby game: the player stays on the end screen; the session lives until the world is disposed
+					Log.Write("rl-bridge", $"{episodeId}: Game over in lobby game, keeping game open");
+				}
 				else
 				{
 					// Legacy single-session mode: exit the whole process
@@ -387,6 +458,10 @@ namespace OpenRA.Mods.Common.Traits
 				if (MultiSessionMode)
 				{
 					Deactivate();
+				}
+				else if (lobbyGame)
+				{
+					Log.Write("rl-bridge", $"{episodeId}: Connection lost in lobby game, leaving the game to the player");
 				}
 				else
 				{
@@ -489,8 +564,15 @@ namespace OpenRA.Mods.Common.Traits
 						{
 							var ticks = Math.Max(1, Math.Min(cmd.Ticks, 5000));
 							pendingFastAdvanceTarget = world.WorldTick + ticks;
-							world.SetTickScale(0.025f);
-							Log.Write("rl-bridge", $"Fast-forward: {ticks} ticks from {world.WorldTick} to {pendingFastAdvanceTarget} (tickScale=0.025)");
+							if (lobbyGame)
+							{
+								Log.Write("rl-bridge", $"{episodeId}: Advance {ticks} ticks from {world.WorldTick} to {pendingFastAdvanceTarget} at normal speed");
+							}
+							else
+							{
+								world.SetTickScale(0.025f);
+								Log.Write("rl-bridge", $"Fast-forward: {ticks} ticks from {world.WorldTick} to {pendingFastAdvanceTarget} (tickScale=0.025)");
+							}
 						}
 					}
 
@@ -557,6 +639,10 @@ namespace OpenRA.Mods.Common.Traits
 			{
 				Log.Write("rl-bridge", $"RL agent disconnected from session {episodeId}");
 				Deactivate();
+			}
+			else if (lobbyGame)
+			{
+				Log.Write("rl-bridge", $"{episodeId}: RL agent disconnected in lobby game, bot is now idle");
 			}
 			else
 			{

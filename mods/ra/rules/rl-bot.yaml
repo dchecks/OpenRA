@@ -4,6 +4,11 @@ Player:
 		Type: rl-agent
 		Port: 9999
 		ObservationInterval: 9999
+	ExternalBotBridge@SCRIPTED:
+		Name: bot-scripted-agent.name
+		Type: scripted-agent
+		Port: 9999
+		ObservationInterval: 9999
 	ModularBot@DummyAI:
-		Name: Dummy (Passive)
+		Name: bot-dummy.name
 		Type: dummy

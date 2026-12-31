@@ -362,6 +362,7 @@ namespace OpenRA
 			Log.AddChannel("nat", "nat.log");
 			Log.AddChannel("client", "client.log");
 			Log.AddChannel("rl-bridge", "rl-bridge.log");
+			Log.AddChannel("rl-agent", "rl-agent.log");
 
 			var platforms = new[] { Settings.Game.Platform, "Default", null };
 			foreach (var p in platforms)

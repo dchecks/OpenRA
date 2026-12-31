@@ -953,4 +953,10 @@ bot-medium-ai =
 
 ## rl-bot.yaml
 bot-rl-agent =
-    .name = RL Agent
+    .name = LLM Agent
+
+bot-scripted-agent =
+    .name = Scripted Bot
+
+bot-dummy =
+    .name = Dummy (Passive)
