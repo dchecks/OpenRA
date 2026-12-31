@@ -943,17 +943,17 @@ bot-naval-ai =
     .name = Naval AI
 
 bot-beginner-ai =
-    .name = rl-Beginner AI
+    .name = RL-Beginner AI
 
 bot-easy-ai =
-    .name = rl-Easy AI
+    .name = RL-Easy AI
 
 bot-medium-ai =
-    .name = rl-Medium AI
+    .name = RL-Medium AI
 
 ## rl-bot.yaml
 bot-rl-agent =
     .name = RL Agent
 
 bot-dummy =
-    .name = rl-Dummy (Passive)
+    .name = RL-Dummy (Passive)
