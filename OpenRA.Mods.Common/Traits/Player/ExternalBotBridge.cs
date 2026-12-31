@@ -313,6 +313,7 @@ namespace OpenRA.Mods.Common.Traits
 			var startInfo = new ProcessStartInfo(executable)
 			{
 				UseShellExecute = false,
+				RedirectStandardInput = true,
 				RedirectStandardOutput = true,
 				RedirectStandardError = true,
 			};
