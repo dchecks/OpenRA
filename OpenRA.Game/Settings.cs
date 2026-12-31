@@ -81,7 +81,7 @@ namespace OpenRA
 		public bool EnableSingleplayer = false;
 
 		[Desc("Query map information from the Resource Center if they are not available locally.")]
-		public bool QueryMapRepository = true;
+		public bool QueryMapRepository = false;
 
 		[Desc("Enable client-side report generation to help debug desync errors.")]
 		public bool EnableSyncReports = false;
@@ -143,10 +143,10 @@ namespace OpenRA
 		public int Samples = 25;
 
 		[Desc("Check whether a newer version is available online.")]
-		public bool CheckVersion = true;
+		public bool CheckVersion = false;
 
 		[Desc("Allow the collection of anonymous data such as Operating System, .NET runtime, OpenGL version and language settings.")]
-		public bool SendSystemInformation = true;
+		public bool SendSystemInformation = false;
 
 		[Desc("Version of sysinfo that the player last opted in or out of.")]
 		public int SystemInformationVersionPrompt = 0;
@@ -276,14 +276,14 @@ namespace OpenRA
 		public TargetLinesType TargetLines = TargetLinesType.Manual;
 		public bool UsePlayerStanceColors = false;
 
-		public bool AllowDownloading = true;
+		public bool AllowDownloading = false;
 
 		[Desc("Filename of the authentication profile to use.")]
 		public string AuthProfile = "player.oraid";
 
 		public Modifiers ZoomModifier = Modifiers.None;
 
-		public bool FetchNews = true;
+		public bool FetchNews = false;
 
 		[Desc("Version of introduction prompt that the player last viewed.")]
 		public int IntroductionPromptVersion = 0;
