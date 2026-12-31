@@ -63,6 +63,7 @@ namespace OpenRA.Network
 		bool generateSyncReport = false;
 		int sentOrdersFrame = 0;
 		float tickScale = 1f;
+		float speedMultiplier = 1f;
 
 		/// <summary>True when game is fast-forwarding (tickScale &lt; 1.0), e.g. during RL advance().</summary>
 		public bool IsFastForwarding => tickScale < 1f;
@@ -176,6 +177,11 @@ namespace OpenRA.Network
 			tickScale = scale;
 		}
 
+		public void SetSpeedMultiplier(float multiplier)
+		{
+			speedMultiplier = multiplier;
+		}
+
 		public void ReceiveImmediateOrders(int clientId, OrderPacket orders)
 		{
 			foreach (var o in orders.GetOrders(World))
@@ -216,8 +222,8 @@ namespace OpenRA.Network
 				if (World.IsReplay)
 					return World.ReplayTimestep;
 
-				if (tickScale != 1f)
-					return Math.Max((int)(tickScale * World.Timestep), 1);
+				if (tickScale != 1f || speedMultiplier != 1f)
+					return Math.Max((int)(tickScale * speedMultiplier * World.Timestep), 1);
 
 				return World.Timestep;
 			}

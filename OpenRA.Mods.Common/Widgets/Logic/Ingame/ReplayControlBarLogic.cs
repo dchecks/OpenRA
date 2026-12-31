@@ -57,7 +57,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					() => world.Paused,
 					() => world.SetPauseState(true),
 					_ => world.SetPauseState(false),
-					world.SetTickScale);
+					world.SetSpeedMultiplier);
 			}
 		}
 

@@ -159,6 +159,8 @@ namespace OpenRA
 		/// </summary>
 		public void SetTickScale(float scale) { OrderManager.ReceiveTickScale(scale); }
 
+		public void SetSpeedMultiplier(float multiplier) { OrderManager.SetSpeedMultiplier(multiplier); }
+
 		readonly Type defaultOrderGeneratorType;
 
 		IOrderGenerator orderGenerator;
