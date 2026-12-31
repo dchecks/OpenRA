@@ -67,6 +67,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		readonly OrderManager orderManager;
 		readonly WorldRenderer worldRenderer;
 		readonly bool skirmishMode;
+		readonly HashSet<string> warmedBotTypes = new();
 		readonly Ruleset modRules;
 		readonly WebServices services;
 
@@ -169,6 +170,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			Game.LobbyInfoChanged += UpdateDiscordStatus;
 			Game.LobbyInfoChanged += UpdateSpawnOccupants;
 			Game.LobbyInfoChanged += UpdateOptions;
+			Game.LobbyInfoChanged += WarmUpLobbyBots;
 			Game.BeforeGameStart += OnGameStart;
 			Game.ConnectionStateChanged += ConnectionStateChanged;
 
@@ -575,6 +577,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				Game.LobbyInfoChanged -= UpdatePlayerList;
 				Game.LobbyInfoChanged -= UpdateDiscordStatus;
 				Game.LobbyInfoChanged -= UpdateSpawnOccupants;
+				Game.LobbyInfoChanged -= WarmUpLobbyBots;
 				Game.BeforeGameStart -= OnGameStart;
 				Game.ConnectionStateChanged -= ConnectionStateChanged;
 			}
@@ -656,6 +659,21 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			// We don't have the map
 			else if (map.Status != MapStatus.DownloadAvailable && Game.Settings.Game.AllowDownloading)
 				modData.MapCache.QueryRemoteMapDetails(services.MapRepository, new[] { uid });
+		}
+
+		void WarmUpLobbyBots()
+		{
+			if (orderManager.LocalClient == null || !orderManager.LocalClient.IsAdmin)
+				return;
+
+			var externalBotTypes = modRules.Actors[SystemActors.Player].TraitInfos<ExternalBotBridgeInfo>().Select(b => b.Type).ToHashSet();
+			foreach (var client in orderManager.LobbyInfo.Clients)
+			{
+				if (client.Bot == null || !externalBotTypes.Contains(client.Bot) || !warmedBotTypes.Add(client.Bot))
+					continue;
+
+				ExternalBotBridge.WarmUpAgent(client.Bot);
+			}
 		}
 
 		void UpdatePlayerList()

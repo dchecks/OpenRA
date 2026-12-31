@@ -122,8 +122,6 @@ namespace OpenRA.Mods.Common.Traits
 		volatile bool agentConnected;
 		bool connectionLostHandled;
 
-		// True when a person started this game from the lobby (not the RL harness via Launch.Bots or multi-session).
-		// Lobby games start their own agent process, run in real time and never exit the game process.
 		bool lobbyGame;
 		Process agentProcess;
 
@@ -270,9 +268,10 @@ namespace OpenRA.Mods.Common.Traits
 			lobbyGame = !MultiSessionMode && Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && string.IsNullOrEmpty(launch.Bots);
 			Log.Write("rl-bridge", $"{episodeId}: ExternalBotBridge activated for player {p.InternalName} type={info.Type} lobbyGame={lobbyGame}");
 
-			if (lobbyGame && !StartAgentProcess())
+			if (lobbyGame)
 			{
-				Log.Write("rl-bridge", $"{episodeId}: Game not paused reason=agent_not_started");
+				agentProcess = LaunchOpenraRl(episodeId, "attach", info.Type, "--session", episodeId);
+				Log.Write("rl-bridge", $"{episodeId}: Game not paused reason=lobby_game");
 			}
 			else
 			{
@@ -310,7 +309,12 @@ namespace OpenRA.Mods.Common.Traits
 			}
 		}
 
-		bool StartAgentProcess()
+		public static void WarmUpAgent(string botType)
+		{
+			LaunchOpenraRl($"warm-{botType}", "warm", botType);
+		}
+
+		static Process LaunchOpenraRl(string logPrefix, params string[] arguments)
 		{
 			var executable = Path.GetFullPath(Path.Combine(Platform.EngineDir, "..", ".venv", "bin", "openra-rl"));
 			var startInfo = new ProcessStartInfo(executable)
@@ -320,28 +324,26 @@ namespace OpenRA.Mods.Common.Traits
 				RedirectStandardOutput = true,
 				RedirectStandardError = true,
 			};
-			startInfo.ArgumentList.Add("attach");
-			startInfo.ArgumentList.Add(info.Type);
-			startInfo.ArgumentList.Add("--session");
-			startInfo.ArgumentList.Add(episodeId);
+			foreach (var argument in arguments)
+				startInfo.ArgumentList.Add(argument);
 
-			Log.Write("rl-bridge", $"{episodeId}: Starting agent {executable} type={info.Type}");
+			var command = string.Join(" ", arguments);
+			Log.Write("rl-bridge", $"{logPrefix}: Starting {executable} {command}");
 			try
 			{
 				var process = new Process { StartInfo = startInfo };
-				process.OutputDataReceived += (_, e) => { if (e.Data != null) Log.Write("rl-agent", $"{episodeId}: {e.Data}"); };
-				process.ErrorDataReceived += (_, e) => { if (e.Data != null) Log.Write("rl-agent", $"{episodeId}: {e.Data}"); };
+				process.OutputDataReceived += (_, e) => { if (e.Data != null) Log.Write("rl-agent", $"{logPrefix}: {e.Data}"); };
+				process.ErrorDataReceived += (_, e) => { if (e.Data != null) Log.Write("rl-agent", $"{logPrefix}: {e.Data}"); };
 				process.Start();
 				process.BeginOutputReadLine();
 				process.BeginErrorReadLine();
-				agentProcess = process;
-				Log.Write("rl-bridge", $"{episodeId}: Started agent pid={process.Id}");
-				return true;
+				Log.Write("rl-bridge", $"{logPrefix}: Started {command} pid={process.Id}");
+				return process;
 			}
 			catch (Exception e)
 			{
-				Log.Write("rl-bridge", $"{episodeId}: Failed to start agent {executable}: {e.Message}");
-				return false;
+				Log.Write("rl-bridge", $"{logPrefix}: Failed to start {executable} {command}: {e.Message}");
+				return null;
 			}
 		}
 
@@ -424,7 +426,6 @@ namespace OpenRA.Mods.Common.Traits
 				}
 				else if (lobbyGame)
 				{
-					// Lobby game: the player stays on the end screen; the session lives until the world is disposed
 					Log.Write("rl-bridge", $"{episodeId}: Game over in lobby game, keeping game open");
 				}
 				else
@@ -623,6 +624,12 @@ namespace OpenRA.Mods.Common.Traits
 		internal void OnAgentConnected()
 		{
 			agentConnected = true;
+
+			if (lobbyGame)
+			{
+				Log.Write("rl-bridge", $"{episodeId}: RL agent connected");
+				return;
+			}
 
 			// Use SetLocalPauseState for immediate effect — SetPauseState issues an Order
 			// which requires the game loop to process it, but Tick() doesn't run while
