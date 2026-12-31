@@ -204,7 +204,7 @@ namespace OpenRA
 		public int MaxFramerate = 60;
 
 		[Desc("Set a frame rate limit of 1 render frame per game simulation frame (overrides CapFramerate/MaxFramerate).")]
-		public bool CapFramerateToGameFps = false;
+		public bool CapFramerateToGameFps = true;
 
 		[Desc("Disable the OpenGL debug message callback feature.")]
 		public bool DisableGLDebugMessageCallback = false;
@@ -258,7 +258,7 @@ namespace OpenRA
 		public bool ViewportEdgeScroll = true;
 		public int ViewportEdgeScrollMargin = 5;
 
-		public bool LockMouseWindow = false;
+		public bool LockMouseWindow = true;
 		public MouseScrollType MouseScroll = MouseScrollType.Joystick;
 		public MouseButtonPreference MouseButtonPreference = new();
 		public float ViewportEdgeScrollStep = 30f;
