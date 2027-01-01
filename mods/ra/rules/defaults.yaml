@@ -721,6 +721,9 @@
 ^Building:
 	Inherits: ^BasicBuilding
 	Huntable:
+	WithProductionIconDecoration:
+		Position: Center
+		RequiresSelection: true
 	OwnerLostAction:
 		Action: Kill
 	UpdatesPlayerStatistics:
