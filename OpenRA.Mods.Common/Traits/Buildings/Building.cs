@@ -208,8 +208,8 @@ namespace OpenRA.Mods.Common.Traits
 			if (requiresBuildableArea == null || p.PlayerActor.Trait<DeveloperMode>().BuildAnywhere)
 				return true;
 
-			if (mapBuildRadius != null && mapBuildRadius.BuildRadiusEnabled && RequiresBaseProvider && FindBaseProvider(world, p, topLeft) == null)
-				return false;
+			if (mapBuildRadius != null && mapBuildRadius.BuildRadiusEnabled && RequiresBaseProvider)
+				return FindBaseProvider(world, p, topLeft) != null;
 
 			var adjacent = requiresBuildableArea.Adjacent;
 			var buildingMaxBounds = Dimensions;
