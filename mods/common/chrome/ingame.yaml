@@ -69,21 +69,33 @@ Container@INGAME_ROOT:
 					Width: WINDOW_WIDTH
 					Height: WINDOW_HEIGHT
 					Color: 000000
+				Background@STRIPE:
+					Y: WINDOW_HEIGHT / 2 - 128
+					Width: WINDOW_WIDTH
+					Height: 256
+					Background: loadscreen-stripe
+				Image@LOGO:
+					X: WINDOW_WIDTH / 2 - 128
+					Y: WINDOW_HEIGHT / 2 - 128
+					Width: 256
+					Height: 256
+					ImageCollection: logos
+					ImageName: logo
 				Label@TITLE:
-					X: (WINDOW_WIDTH - WIDTH) / 2
-					Y: WINDOW_HEIGHT / 2 - 60
+					X: WINDOW_WIDTH - WIDTH - 20
+					Y: WINDOW_HEIGHT - 85
 					Width: 600
 					Height: 30
 					Font: BigBold
-					Align: Center
+					Align: Right
 					Text: label-bot-preparation-title
 				Label@STATUS:
-					X: (WINDOW_WIDTH - WIDTH) / 2
-					Y: WINDOW_HEIGHT / 2 - 10
+					X: WINDOW_WIDTH - WIDTH - 20
+					Y: WINDOW_HEIGHT - 45
 					Width: 600
 					Height: 25
-					Font: Regular
-					Align: Center
+					Font: Bold
+					Align: Right
 		Container@MENU_ROOT:
 		TooltipContainer@TOOLTIP_CONTAINER:
 		MouseAttachment@MOUSE_ATTATCHMENT:
