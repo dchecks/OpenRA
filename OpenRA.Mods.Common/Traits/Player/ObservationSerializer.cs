@@ -10,6 +10,7 @@
 #endregion
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using OpenRA.Mods.Common.Pathfinder;
 using OpenRA.Traits;
@@ -27,6 +28,7 @@ namespace OpenRA.Mods.Common.Traits
 		readonly World world;
 		readonly Player player;
 		readonly string episodeId;
+		readonly HashSet<Player> revealedPlayers = new();
 
 		// Cached trait references for spatial map (resolved lazily)
 		IResourceLayer resourceLayer;
@@ -214,6 +216,7 @@ namespace OpenRA.Mods.Common.Traits
 					// Check if visible through shroud/fog
 					if (player.Shroud.IsVisible(actor.CenterPosition))
 					{
+						RevealFaction(actor.Owner);
 						var health = actor.TraitOrDefault<Health>();
 						var hpPercent = health != null ? (float)health.HP / health.MaxHP : 1f;
 
@@ -236,6 +239,14 @@ namespace OpenRA.Mods.Common.Traits
 			}
 			if (obs.Tick % 500 == 0 || obs.Tick < 10)
 				Log.Write("rl-bridge", $"Tick {obs.Tick}: {enemyCount} enemy actors, {buildingCount} buildings, {obs.VisibleEnemyBuildings.Count} visible bldgs");
+		}
+
+		void RevealFaction(Player owner)
+		{
+			if (!owner.Playable || player.RelationshipWith(owner) == PlayerRelationship.Ally || !revealedPlayers.Add(owner))
+				return;
+
+			Log.Write("rl-bridge", $"{episodeId}: Faction revealed player={owner.InternalName} faction={owner.Faction.InternalName} tick={world.WorldTick}");
 		}
 
 		RLProto.RlBuildingInfo SerializeBuilding(Actor actor, float hpPercent, string owner)
@@ -427,7 +438,7 @@ namespace OpenRA.Mods.Common.Traits
 				{
 					Name = p.ResolvedPlayerName.Trim(),
 					Team = world.LobbyInfo.ClientWithIndex(p.ClientIndex)?.Team ?? 0,
-					Faction = p.DisplayFaction.InternalName,
+					Faction = player.RelationshipWith(p) == PlayerRelationship.Ally || revealedPlayers.Contains(p) ? p.Faction.InternalName : p.DisplayFaction.InternalName,
 					Relationship = p == player ? "self" : player.RelationshipWith(p).ToString().ToLowerInvariant(),
 					IsBot = p.IsBot,
 					InternalName = p.InternalName,
