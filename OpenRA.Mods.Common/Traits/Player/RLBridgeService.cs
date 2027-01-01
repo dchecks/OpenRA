@@ -180,6 +180,17 @@ namespace OpenRA.Mods.Common.Traits
 			return Task.FromResult(bridge.GetCurrentState());
 		}
 
+		public override Task<RLProto.GameObservation> Observe(
+			RLProto.StateRequest request,
+			ServerCallContext context)
+		{
+			var bridge = ExternalBotBridge.LookupSession(request.SessionId);
+			if (bridge == null)
+				throw new RpcException(new Status(StatusCode.NotFound, $"No session {request.SessionId}"));
+
+			return bridge.Observe();
+		}
+
 		/// <summary>
 		/// Create a new game session. Only available in multi-session mode.
 		/// </summary>

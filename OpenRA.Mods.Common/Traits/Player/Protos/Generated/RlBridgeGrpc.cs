@@ -86,6 +86,14 @@ namespace OpenRA.Mods.Common.RL {
         __Marshaller_openra_rl_GameState);
 
     [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    static readonly grpc::Method<global::OpenRA.Mods.Common.RL.StateRequest, global::OpenRA.Mods.Common.RL.GameObservation> __Method_Observe = new grpc::Method<global::OpenRA.Mods.Common.RL.StateRequest, global::OpenRA.Mods.Common.RL.GameObservation>(
+        grpc::MethodType.Unary,
+        __ServiceName,
+        "Observe",
+        __Marshaller_openra_rl_StateRequest,
+        __Marshaller_openra_rl_GameObservation);
+
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
     static readonly grpc::Method<global::OpenRA.Mods.Common.RL.FastAdvanceRequest, global::OpenRA.Mods.Common.RL.GameObservation> __Method_FastAdvance = new grpc::Method<global::OpenRA.Mods.Common.RL.FastAdvanceRequest, global::OpenRA.Mods.Common.RL.GameObservation>(
         grpc::MethodType.Unary,
         __ServiceName,
@@ -145,6 +153,12 @@ namespace OpenRA.Mods.Common.RL {
         throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
       }
 
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::OpenRA.Mods.Common.RL.GameObservation> Observe(global::OpenRA.Mods.Common.RL.StateRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
       /// <summary>
       /// Unary: advance N ticks with optional commands, return observation.
       /// Bypasses streaming — works reliably on all platforms.
@@ -186,6 +200,7 @@ namespace OpenRA.Mods.Common.RL {
       return grpc::ServerServiceDefinition.CreateBuilder()
           .AddMethod(__Method_GameSession, serviceImpl.GameSession)
           .AddMethod(__Method_GetState, serviceImpl.GetState)
+          .AddMethod(__Method_Observe, serviceImpl.Observe)
           .AddMethod(__Method_FastAdvance, serviceImpl.FastAdvance)
           .AddMethod(__Method_CreateSession, serviceImpl.CreateSession)
           .AddMethod(__Method_DestroySession, serviceImpl.DestroySession).Build();
@@ -200,6 +215,7 @@ namespace OpenRA.Mods.Common.RL {
     {
       serviceBinder.AddMethod(__Method_GameSession, serviceImpl == null ? null : new grpc::DuplexStreamingServerMethod<global::OpenRA.Mods.Common.RL.AgentAction, global::OpenRA.Mods.Common.RL.GameObservation>(serviceImpl.GameSession));
       serviceBinder.AddMethod(__Method_GetState, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::OpenRA.Mods.Common.RL.StateRequest, global::OpenRA.Mods.Common.RL.GameState>(serviceImpl.GetState));
+      serviceBinder.AddMethod(__Method_Observe, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::OpenRA.Mods.Common.RL.StateRequest, global::OpenRA.Mods.Common.RL.GameObservation>(serviceImpl.Observe));
       serviceBinder.AddMethod(__Method_FastAdvance, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::OpenRA.Mods.Common.RL.FastAdvanceRequest, global::OpenRA.Mods.Common.RL.GameObservation>(serviceImpl.FastAdvance));
       serviceBinder.AddMethod(__Method_CreateSession, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::OpenRA.Mods.Common.RL.CreateSessionRequest, global::OpenRA.Mods.Common.RL.CreateSessionResponse>(serviceImpl.CreateSession));
       serviceBinder.AddMethod(__Method_DestroySession, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::OpenRA.Mods.Common.RL.DestroySessionRequest, global::OpenRA.Mods.Common.RL.DestroySessionResponse>(serviceImpl.DestroySession));

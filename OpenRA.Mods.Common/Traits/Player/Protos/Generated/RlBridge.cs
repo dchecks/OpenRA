@@ -25,7 +25,7 @@ namespace OpenRA.Mods.Common.RL {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
             "CiRUcmFpdHMvUGxheWVyL1Byb3Rvcy9ybF9icmlkZ2UucHJvdG8SCW9wZW5y",
-            "YS5ybCL/BAoPR2FtZU9ic2VydmF0aW9uEgwKBHRpY2sYASABKAUSEgoKZXBp",
+            "YS5ybCKpBQoPR2FtZU9ic2VydmF0aW9uEgwKBHRpY2sYASABKAUSEgoKZXBp",
             "c29kZV9pZBgCIAEoCRIlCgdlY29ub215GAMgASgLMhQub3BlbnJhLnJsLlJs",
             "RWNvbm9teRInCghtaWxpdGFyeRgEIAEoCzIVLm9wZW5yYS5ybC5SbE1pbGl0",
             "YXJ5EiQKBXVuaXRzGAUgAygLMhUub3BlbnJhLnJsLlJsVW5pdEluZm8SLAoJ",
@@ -39,74 +39,80 @@ namespace OpenRA.Mods.Common.RL {
             "bmVteV9idWlsZGluZ3MYECADKAsyGS5vcGVucmEucmwuUmxCdWlsZGluZ0lu",
             "Zm8SGAoQZXhwbG9yZWRfcGVyY2VudBgRIAEoAhITCgtpbnRlcnJ1cHRlZBgS",
             "IAEoCBIYChBpbnRlcnJ1cHRfcmVhc29uGBMgASgJEh0KFWFjdHVhbF90aWNr",
-            "c19hZHZhbmNlZBgUIAEoBSKJAQoJUmxFY29ub215EgwKBGNhc2gYASABKAUS",
-            "CwoDb3JlGAIgASgFEhYKDnBvd2VyX3Byb3ZpZGVkGAMgASgFEhUKDXBvd2Vy",
-            "X2RyYWluZWQYBCABKAUSGQoRcmVzb3VyY2VfY2FwYWNpdHkYBSABKAUSFwoP",
-            "aGFydmVzdGVyX2NvdW50GAYgASgFIv8BCgpSbE1pbGl0YXJ5EhQKDHVuaXRz",
-            "X2tpbGxlZBgBIAEoBRISCgp1bml0c19sb3N0GAIgASgFEhgKEGJ1aWxkaW5n",
-            "c19raWxsZWQYAyABKAUSFgoOYnVpbGRpbmdzX2xvc3QYBCABKAUSEgoKYXJt",
-            "eV92YWx1ZRgFIAEoBRIZChFhY3RpdmVfdW5pdF9jb3VudBgGIAEoBRISCgpr",
-            "aWxsc19jb3N0GAcgASgFEhMKC2RlYXRoc19jb3N0GAggASgFEhQKDGFzc2V0",
-            "c192YWx1ZRgJIAEoBRISCgpleHBlcmllbmNlGAogASgFEhMKC29yZGVyX2Nv",
-            "dW50GAsgASgFIucCCgpSbFVuaXRJbmZvEhAKCGFjdG9yX2lkGAEgASgNEgwK",
-            "BHR5cGUYAiABKAkSDQoFcG9zX3gYAyABKAUSDQoFcG9zX3kYBCABKAUSDgoG",
-            "Y2VsbF94GAUgASgFEg4KBmNlbGxfeRgGIAEoBRISCgpocF9wZXJjZW50GAcg",
-            "ASgCEg8KB2lzX2lkbGUYCCABKAgSGAoQY3VycmVudF9hY3Rpdml0eRgJIAEo",
-            "CRINCgVvd25lchgKIAEoCRIMCgRhbW1vGAsgASgFEhIKCmNhbl9hdHRhY2sY",
-            "DCABKAgSDgoGZmFjaW5nGA0gASgFEhgKEGV4cGVyaWVuY2VfbGV2ZWwYDiAB",
-            "KAUSDgoGc3RhbmNlGA8gASgFEg0KBXNwZWVkGBAgASgFEhQKDGF0dGFja19y",
-            "YW5nZRgRIAEoBRIXCg9wYXNzZW5nZXJfY291bnQYEiABKAUSEwoLaXNfYnVp",
-            "bGRpbmcYEyABKAgi5wIKDlJsQnVpbGRpbmdJbmZvEhAKCGFjdG9yX2lkGAEg",
-            "ASgNEgwKBHR5cGUYAiABKAkSDQoFcG9zX3gYAyABKAUSDQoFcG9zX3kYBCAB",
-            "KAUSEgoKaHBfcGVyY2VudBgFIAEoAhINCgVvd25lchgGIAEoCRIUCgxpc19w",
-            "cm9kdWNpbmcYByABKAgSGwoTcHJvZHVjdGlvbl9wcm9ncmVzcxgIIAEoAhIW",
-            "Cg5wcm9kdWNpbmdfaXRlbRgJIAEoCRISCgppc19wb3dlcmVkGAogASgIEhQK",
-            "DGlzX3JlcGFpcmluZxgLIAEoCBISCgpzZWxsX3ZhbHVlGAwgASgFEg8KB3Jh",
-            "bGx5X3gYDSABKAUSDwoHcmFsbHlfeRgOIAEoBRIUCgxwb3dlcl9hbW91bnQY",
-            "DyABKAUSEwoLY2FuX3Byb2R1Y2UYECADKAkSDgoGY2VsbF94GBEgASgFEg4K",
-            "BmNlbGxfeRgSIAEoBSKHAQoQUmxQcm9kdWN0aW9uSW5mbxISCgpxdWV1ZV90",
-            "eXBlGAEgASgJEgwKBGl0ZW0YAiABKAkSEAoIcHJvZ3Jlc3MYAyABKAISFwoP",
-            "cmVtYWluaW5nX3RpY2tzGAQgASgFEhYKDnJlbWFpbmluZ19jb3N0GAUgASgF",
-            "Eg4KBnBhdXNlZBgGIAEoCCI8CglSbE1hcEluZm8SDQoFd2lkdGgYASABKAUS",
-            "DgoGaGVpZ2h0GAIgASgFEhAKCG1hcF9uYW1lGAMgASgJIjMKC0FnZW50QWN0",
-            "aW9uEiQKCGNvbW1hbmRzGAEgAygLMhIub3BlbnJhLnJsLkNvbW1hbmQisQEK",
-            "B0NvbW1hbmQSJQoGYWN0aW9uGAEgASgOMhUub3BlbnJhLnJsLkFjdGlvblR5",
-            "cGUSEAoIYWN0b3JfaWQYAiABKA0SFwoPdGFyZ2V0X2FjdG9yX2lkGAMgASgN",
-            "EhAKCHRhcmdldF94GAQgASgFEhAKCHRhcmdldF95GAUgASgFEhEKCWl0ZW1f",
-            "dHlwZRgGIAEoCRIOCgZxdWV1ZWQYByABKAgSDQoFdGlja3MYCCABKAUikQEK",
-            "CUdhbWVTdGF0ZRISCgplcGlzb2RlX2lkGAEgASgJEgwKBHRpY2sYAiABKAUS",
-            "DQoFcGhhc2UYAyABKAkSDgoGd2lubmVyGAQgASgJEhQKDHBsYXllcl9jb3Vu",
-            "dBgFIAEoBRIWCg5wbGF5ZXJfZmFjdGlvbhgGIAEoCRIVCg1lbmVteV9mYWN0",
-            "aW9uGAcgASgJIiIKDFN0YXRlUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJ",
-            "IpUBChJGYXN0QWR2YW5jZVJlcXVlc3QSDQoFdGlja3MYASABKAUSJAoIY29t",
-            "bWFuZHMYAiADKAsyEi5vcGVucmEucmwuQ29tbWFuZBISCgpzZXNzaW9uX2lk",
-            "GAMgASgJEhoKEmNoZWNrX2V2ZW50c19ldmVyeRgEIAEoBRIaChJlbmFibGVk",
-            "X2ludGVycnVwdHMYBSADKAkiRAoUQ3JlYXRlU2Vzc2lvblJlcXVlc3QSEAoI",
-            "bWFwX25hbWUYASABKAkSDAoEYm90cxgCIAEoCRIMCgRzZWVkGAMgASgFIisK",
-            "FUNyZWF0ZVNlc3Npb25SZXNwb25zZRISCgpzZXNzaW9uX2lkGAEgASgJIisK",
-            "FURlc3Ryb3lTZXNzaW9uUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJIhgK",
-            "FkRlc3Ryb3lTZXNzaW9uUmVzcG9uc2UqywIKCkFjdGlvblR5cGUSCQoFTk9f",
-            "T1AQABIICgRNT1ZFEAESDwoLQVRUQUNLX01PVkUQAhIKCgZBVFRBQ0sQAxII",
-            "CgRTVE9QEAQSCwoHSEFSVkVTVBAFEgkKBUJVSUxEEAYSCQoFVFJBSU4QBxIK",
-            "CgZERVBMT1kQCBIICgRTRUxMEAkSCgoGUkVQQUlSEAoSEgoOUExBQ0VfQlVJ",
-            "TERJTkcQCxIVChFDQU5DRUxfUFJPRFVDVElPThAMEhMKD1NFVF9SQUxMWV9Q",
-            "T0lOVBANEgkKBUdVQVJEEA4SDgoKU0VUX1NUQU5DRRAPEhMKD0VOVEVSX1RS",
-            "QU5TUE9SVBAQEgoKBlVOTE9BRBAREg4KClBPV0VSX0RPV04QEhIPCgtTRVRf",
-            "UFJJTUFSWRATEg0KCVNVUlJFTkRFUhAUEhAKDEZBU1RfQURWQU5DRRAVMoED",
-            "CghSTEJyaWRnZRJFCgtHYW1lU2Vzc2lvbhIWLm9wZW5yYS5ybC5BZ2VudEFj",
-            "dGlvbhoaLm9wZW5yYS5ybC5HYW1lT2JzZXJ2YXRpb24oATABEjkKCEdldFN0",
-            "YXRlEhcub3BlbnJhLnJsLlN0YXRlUmVxdWVzdBoULm9wZW5yYS5ybC5HYW1l",
-            "U3RhdGUSSAoLRmFzdEFkdmFuY2USHS5vcGVucmEucmwuRmFzdEFkdmFuY2VS",
-            "ZXF1ZXN0Ghoub3BlbnJhLnJsLkdhbWVPYnNlcnZhdGlvbhJSCg1DcmVhdGVT",
-            "ZXNzaW9uEh8ub3BlbnJhLnJsLkNyZWF0ZVNlc3Npb25SZXF1ZXN0GiAub3Bl",
-            "bnJhLnJsLkNyZWF0ZVNlc3Npb25SZXNwb25zZRJVCg5EZXN0cm95U2Vzc2lv",
-            "bhIgLm9wZW5yYS5ybC5EZXN0cm95U2Vzc2lvblJlcXVlc3QaIS5vcGVucmEu",
-            "cmwuRGVzdHJveVNlc3Npb25SZXNwb25zZUIYqgIVT3BlblJBLk1vZHMuQ29t",
-            "bW9uLlJMYgZwcm90bzM="));
+            "c19hZHZhbmNlZBgUIAEoBRIoCgdwbGF5ZXJzGBUgAygLMhcub3BlbnJhLnJs",
+            "LlJsUGxheWVySW5mbyJ4CgxSbFBsYXllckluZm8SDAoEbmFtZRgBIAEoCRIM",
+            "CgR0ZWFtGAIgASgFEg8KB2ZhY3Rpb24YAyABKAkSFAoMcmVsYXRpb25zaGlw",
+            "GAQgASgJEg4KBmlzX2JvdBgFIAEoCBIVCg1pbnRlcm5hbF9uYW1lGAYgASgJ",
+            "IokBCglSbEVjb25vbXkSDAoEY2FzaBgBIAEoBRILCgNvcmUYAiABKAUSFgoO",
+            "cG93ZXJfcHJvdmlkZWQYAyABKAUSFQoNcG93ZXJfZHJhaW5lZBgEIAEoBRIZ",
+            "ChFyZXNvdXJjZV9jYXBhY2l0eRgFIAEoBRIXCg9oYXJ2ZXN0ZXJfY291bnQY",
+            "BiABKAUi/wEKClJsTWlsaXRhcnkSFAoMdW5pdHNfa2lsbGVkGAEgASgFEhIK",
+            "CnVuaXRzX2xvc3QYAiABKAUSGAoQYnVpbGRpbmdzX2tpbGxlZBgDIAEoBRIW",
+            "Cg5idWlsZGluZ3NfbG9zdBgEIAEoBRISCgphcm15X3ZhbHVlGAUgASgFEhkK",
+            "EWFjdGl2ZV91bml0X2NvdW50GAYgASgFEhIKCmtpbGxzX2Nvc3QYByABKAUS",
+            "EwoLZGVhdGhzX2Nvc3QYCCABKAUSFAoMYXNzZXRzX3ZhbHVlGAkgASgFEhIK",
+            "CmV4cGVyaWVuY2UYCiABKAUSEwoLb3JkZXJfY291bnQYCyABKAUi5wIKClJs",
+            "VW5pdEluZm8SEAoIYWN0b3JfaWQYASABKA0SDAoEdHlwZRgCIAEoCRINCgVw",
+            "b3NfeBgDIAEoBRINCgVwb3NfeRgEIAEoBRIOCgZjZWxsX3gYBSABKAUSDgoG",
+            "Y2VsbF95GAYgASgFEhIKCmhwX3BlcmNlbnQYByABKAISDwoHaXNfaWRsZRgI",
+            "IAEoCBIYChBjdXJyZW50X2FjdGl2aXR5GAkgASgJEg0KBW93bmVyGAogASgJ",
+            "EgwKBGFtbW8YCyABKAUSEgoKY2FuX2F0dGFjaxgMIAEoCBIOCgZmYWNpbmcY",
+            "DSABKAUSGAoQZXhwZXJpZW5jZV9sZXZlbBgOIAEoBRIOCgZzdGFuY2UYDyAB",
+            "KAUSDQoFc3BlZWQYECABKAUSFAoMYXR0YWNrX3JhbmdlGBEgASgFEhcKD3Bh",
+            "c3Nlbmdlcl9jb3VudBgSIAEoBRITCgtpc19idWlsZGluZxgTIAEoCCLnAgoO",
+            "UmxCdWlsZGluZ0luZm8SEAoIYWN0b3JfaWQYASABKA0SDAoEdHlwZRgCIAEo",
+            "CRINCgVwb3NfeBgDIAEoBRINCgVwb3NfeRgEIAEoBRISCgpocF9wZXJjZW50",
+            "GAUgASgCEg0KBW93bmVyGAYgASgJEhQKDGlzX3Byb2R1Y2luZxgHIAEoCBIb",
+            "ChNwcm9kdWN0aW9uX3Byb2dyZXNzGAggASgCEhYKDnByb2R1Y2luZ19pdGVt",
+            "GAkgASgJEhIKCmlzX3Bvd2VyZWQYCiABKAgSFAoMaXNfcmVwYWlyaW5nGAsg",
+            "ASgIEhIKCnNlbGxfdmFsdWUYDCABKAUSDwoHcmFsbHlfeBgNIAEoBRIPCgdy",
+            "YWxseV95GA4gASgFEhQKDHBvd2VyX2Ftb3VudBgPIAEoBRITCgtjYW5fcHJv",
+            "ZHVjZRgQIAMoCRIOCgZjZWxsX3gYESABKAUSDgoGY2VsbF95GBIgASgFIocB",
+            "ChBSbFByb2R1Y3Rpb25JbmZvEhIKCnF1ZXVlX3R5cGUYASABKAkSDAoEaXRl",
+            "bRgCIAEoCRIQCghwcm9ncmVzcxgDIAEoAhIXCg9yZW1haW5pbmdfdGlja3MY",
+            "BCABKAUSFgoOcmVtYWluaW5nX2Nvc3QYBSABKAUSDgoGcGF1c2VkGAYgASgI",
+            "IjwKCVJsTWFwSW5mbxINCgV3aWR0aBgBIAEoBRIOCgZoZWlnaHQYAiABKAUS",
+            "EAoIbWFwX25hbWUYAyABKAkiMwoLQWdlbnRBY3Rpb24SJAoIY29tbWFuZHMY",
+            "ASADKAsyEi5vcGVucmEucmwuQ29tbWFuZCKxAQoHQ29tbWFuZBIlCgZhY3Rp",
+            "b24YASABKA4yFS5vcGVucmEucmwuQWN0aW9uVHlwZRIQCghhY3Rvcl9pZBgC",
+            "IAEoDRIXCg90YXJnZXRfYWN0b3JfaWQYAyABKA0SEAoIdGFyZ2V0X3gYBCAB",
+            "KAUSEAoIdGFyZ2V0X3kYBSABKAUSEQoJaXRlbV90eXBlGAYgASgJEg4KBnF1",
+            "ZXVlZBgHIAEoCBINCgV0aWNrcxgIIAEoBSKRAQoJR2FtZVN0YXRlEhIKCmVw",
+            "aXNvZGVfaWQYASABKAkSDAoEdGljaxgCIAEoBRINCgVwaGFzZRgDIAEoCRIO",
+            "CgZ3aW5uZXIYBCABKAkSFAoMcGxheWVyX2NvdW50GAUgASgFEhYKDnBsYXll",
+            "cl9mYWN0aW9uGAYgASgJEhUKDWVuZW15X2ZhY3Rpb24YByABKAkiIgoMU3Rh",
+            "dGVSZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkilQEKEkZhc3RBZHZhbmNl",
+            "UmVxdWVzdBINCgV0aWNrcxgBIAEoBRIkCghjb21tYW5kcxgCIAMoCzISLm9w",
+            "ZW5yYS5ybC5Db21tYW5kEhIKCnNlc3Npb25faWQYAyABKAkSGgoSY2hlY2tf",
+            "ZXZlbnRzX2V2ZXJ5GAQgASgFEhoKEmVuYWJsZWRfaW50ZXJydXB0cxgFIAMo",
+            "CSJEChRDcmVhdGVTZXNzaW9uUmVxdWVzdBIQCghtYXBfbmFtZRgBIAEoCRIM",
+            "CgRib3RzGAIgASgJEgwKBHNlZWQYAyABKAUiKwoVQ3JlYXRlU2Vzc2lvblJl",
+            "c3BvbnNlEhIKCnNlc3Npb25faWQYASABKAkiKwoVRGVzdHJveVNlc3Npb25S",
+            "ZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkiGAoWRGVzdHJveVNlc3Npb25S",
+            "ZXNwb25zZSrLAgoKQWN0aW9uVHlwZRIJCgVOT19PUBAAEggKBE1PVkUQARIP",
+            "CgtBVFRBQ0tfTU9WRRACEgoKBkFUVEFDSxADEggKBFNUT1AQBBILCgdIQVJW",
+            "RVNUEAUSCQoFQlVJTEQQBhIJCgVUUkFJThAHEgoKBkRFUExPWRAIEggKBFNF",
+            "TEwQCRIKCgZSRVBBSVIQChISCg5QTEFDRV9CVUlMRElORxALEhUKEUNBTkNF",
+            "TF9QUk9EVUNUSU9OEAwSEwoPU0VUX1JBTExZX1BPSU5UEA0SCQoFR1VBUkQQ",
+            "DhIOCgpTRVRfU1RBTkNFEA8SEwoPRU5URVJfVFJBTlNQT1JUEBASCgoGVU5M",
+            "T0FEEBESDgoKUE9XRVJfRE9XThASEg8KC1NFVF9QUklNQVJZEBMSDQoJU1VS",
+            "UkVOREVSEBQSEAoMRkFTVF9BRFZBTkNFEBUywQMKCFJMQnJpZGdlEkUKC0dh",
+            "bWVTZXNzaW9uEhYub3BlbnJhLnJsLkFnZW50QWN0aW9uGhoub3BlbnJhLnJs",
+            "LkdhbWVPYnNlcnZhdGlvbigBMAESOQoIR2V0U3RhdGUSFy5vcGVucmEucmwu",
+            "U3RhdGVSZXF1ZXN0GhQub3BlbnJhLnJsLkdhbWVTdGF0ZRI+CgdPYnNlcnZl",
+            "Ehcub3BlbnJhLnJsLlN0YXRlUmVxdWVzdBoaLm9wZW5yYS5ybC5HYW1lT2Jz",
+            "ZXJ2YXRpb24SSAoLRmFzdEFkdmFuY2USHS5vcGVucmEucmwuRmFzdEFkdmFu",
+            "Y2VSZXF1ZXN0Ghoub3BlbnJhLnJsLkdhbWVPYnNlcnZhdGlvbhJSCg1DcmVh",
+            "dGVTZXNzaW9uEh8ub3BlbnJhLnJsLkNyZWF0ZVNlc3Npb25SZXF1ZXN0GiAu",
+            "b3BlbnJhLnJsLkNyZWF0ZVNlc3Npb25SZXNwb25zZRJVCg5EZXN0cm95U2Vz",
+            "c2lvbhIgLm9wZW5yYS5ybC5EZXN0cm95U2Vzc2lvblJlcXVlc3QaIS5vcGVu",
+            "cmEucmwuRGVzdHJveVNlc3Npb25SZXNwb25zZUIYqgIVT3BlblJBLk1vZHMu",
+            "Q29tbW9uLlJMYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::OpenRA.Mods.Common.RL.ActionType), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.GameObservation), global::OpenRA.Mods.Common.RL.GameObservation.Parser, new[]{ "Tick", "EpisodeId", "Economy", "Military", "Units", "Buildings", "Production", "VisibleEnemies", "MapInfo", "SpatialMap", "SpatialChannels", "Done", "Reward", "Result", "AvailableProduction", "VisibleEnemyBuildings", "ExploredPercent", "Interrupted", "InterruptReason", "ActualTicksAdvanced" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.GameObservation), global::OpenRA.Mods.Common.RL.GameObservation.Parser, new[]{ "Tick", "EpisodeId", "Economy", "Military", "Units", "Buildings", "Production", "VisibleEnemies", "MapInfo", "SpatialMap", "SpatialChannels", "Done", "Reward", "Result", "AvailableProduction", "VisibleEnemyBuildings", "ExploredPercent", "Interrupted", "InterruptReason", "ActualTicksAdvanced", "Players" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.RlPlayerInfo), global::OpenRA.Mods.Common.RL.RlPlayerInfo.Parser, new[]{ "Name", "Team", "Faction", "Relationship", "IsBot", "InternalName" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.RlEconomy), global::OpenRA.Mods.Common.RL.RlEconomy.Parser, new[]{ "Cash", "Ore", "PowerProvided", "PowerDrained", "ResourceCapacity", "HarvesterCount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.RlMilitary), global::OpenRA.Mods.Common.RL.RlMilitary.Parser, new[]{ "UnitsKilled", "UnitsLost", "BuildingsKilled", "BuildingsLost", "ArmyValue", "ActiveUnitCount", "KillsCost", "DeathsCost", "AssetsValue", "Experience", "OrderCount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.RlUnitInfo), global::OpenRA.Mods.Common.RL.RlUnitInfo.Parser, new[]{ "ActorId", "Type", "PosX", "PosY", "CellX", "CellY", "HpPercent", "IsIdle", "CurrentActivity", "Owner", "Ammo", "CanAttack", "Facing", "ExperienceLevel", "Stance", "Speed", "AttackRange", "PassengerCount", "IsBuilding" }, null, null, null, null),
@@ -253,6 +259,7 @@ namespace OpenRA.Mods.Common.RL {
       interrupted_ = other.interrupted_;
       interruptReason_ = other.interruptReason_;
       actualTicksAdvanced_ = other.actualTicksAdvanced_;
+      players_ = other.players_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -528,6 +535,17 @@ namespace OpenRA.Mods.Common.RL {
       }
     }
 
+    /// <summary>Field number for the "players" field.</summary>
+    public const int PlayersFieldNumber = 21;
+    private static readonly pb::FieldCodec<global::OpenRA.Mods.Common.RL.RlPlayerInfo> _repeated_players_codec
+        = pb::FieldCodec.ForMessage(170, global::OpenRA.Mods.Common.RL.RlPlayerInfo.Parser);
+    private readonly pbc::RepeatedField<global::OpenRA.Mods.Common.RL.RlPlayerInfo> players_ = new pbc::RepeatedField<global::OpenRA.Mods.Common.RL.RlPlayerInfo>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::OpenRA.Mods.Common.RL.RlPlayerInfo> Players {
+      get { return players_; }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -563,6 +581,7 @@ namespace OpenRA.Mods.Common.RL {
       if (Interrupted != other.Interrupted) return false;
       if (InterruptReason != other.InterruptReason) return false;
       if (ActualTicksAdvanced != other.ActualTicksAdvanced) return false;
+      if(!players_.Equals(other.players_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -590,6 +609,7 @@ namespace OpenRA.Mods.Common.RL {
       if (Interrupted != false) hash ^= Interrupted.GetHashCode();
       if (InterruptReason.Length != 0) hash ^= InterruptReason.GetHashCode();
       if (ActualTicksAdvanced != 0) hash ^= ActualTicksAdvanced.GetHashCode();
+      hash ^= players_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -670,6 +690,7 @@ namespace OpenRA.Mods.Common.RL {
         output.WriteRawTag(160, 1);
         output.WriteInt32(ActualTicksAdvanced);
       }
+      players_.WriteTo(output, _repeated_players_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -742,6 +763,7 @@ namespace OpenRA.Mods.Common.RL {
         output.WriteRawTag(160, 1);
         output.WriteInt32(ActualTicksAdvanced);
       }
+      players_.WriteTo(ref output, _repeated_players_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -800,6 +822,7 @@ namespace OpenRA.Mods.Common.RL {
       if (ActualTicksAdvanced != 0) {
         size += 2 + pb::CodedOutputStream.ComputeInt32Size(ActualTicksAdvanced);
       }
+      size += players_.CalculateSize(_repeated_players_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -869,6 +892,7 @@ namespace OpenRA.Mods.Common.RL {
       if (other.ActualTicksAdvanced != 0) {
         ActualTicksAdvanced = other.ActualTicksAdvanced;
       }
+      players_.Add(other.players_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -975,6 +999,10 @@ namespace OpenRA.Mods.Common.RL {
           }
           case 160: {
             ActualTicksAdvanced = input.ReadInt32();
+            break;
+          }
+          case 170: {
+            players_.AddEntriesFrom(input, _repeated_players_codec);
             break;
           }
         }
@@ -1085,6 +1113,393 @@ namespace OpenRA.Mods.Common.RL {
             ActualTicksAdvanced = input.ReadInt32();
             break;
           }
+          case 170: {
+            players_.AddEntriesFrom(ref input, _repeated_players_codec);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class RlPlayerInfo : pb::IMessage<RlPlayerInfo>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<RlPlayerInfo> _parser = new pb::MessageParser<RlPlayerInfo>(() => new RlPlayerInfo());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<RlPlayerInfo> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[1]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RlPlayerInfo() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RlPlayerInfo(RlPlayerInfo other) : this() {
+      name_ = other.name_;
+      team_ = other.team_;
+      faction_ = other.faction_;
+      relationship_ = other.relationship_;
+      isBot_ = other.isBot_;
+      internalName_ = other.internalName_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RlPlayerInfo Clone() {
+      return new RlPlayerInfo(this);
+    }
+
+    /// <summary>Field number for the "name" field.</summary>
+    public const int NameFieldNumber = 1;
+    private string name_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Name {
+      get { return name_; }
+      set {
+        name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "team" field.</summary>
+    public const int TeamFieldNumber = 2;
+    private int team_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Team {
+      get { return team_; }
+      set {
+        team_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "faction" field.</summary>
+    public const int FactionFieldNumber = 3;
+    private string faction_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Faction {
+      get { return faction_; }
+      set {
+        faction_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "relationship" field.</summary>
+    public const int RelationshipFieldNumber = 4;
+    private string relationship_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Relationship {
+      get { return relationship_; }
+      set {
+        relationship_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "is_bot" field.</summary>
+    public const int IsBotFieldNumber = 5;
+    private bool isBot_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool IsBot {
+      get { return isBot_; }
+      set {
+        isBot_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "internal_name" field.</summary>
+    public const int InternalNameFieldNumber = 6;
+    private string internalName_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string InternalName {
+      get { return internalName_; }
+      set {
+        internalName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as RlPlayerInfo);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(RlPlayerInfo other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Name != other.Name) return false;
+      if (Team != other.Team) return false;
+      if (Faction != other.Faction) return false;
+      if (Relationship != other.Relationship) return false;
+      if (IsBot != other.IsBot) return false;
+      if (InternalName != other.InternalName) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Name.Length != 0) hash ^= Name.GetHashCode();
+      if (Team != 0) hash ^= Team.GetHashCode();
+      if (Faction.Length != 0) hash ^= Faction.GetHashCode();
+      if (Relationship.Length != 0) hash ^= Relationship.GetHashCode();
+      if (IsBot != false) hash ^= IsBot.GetHashCode();
+      if (InternalName.Length != 0) hash ^= InternalName.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Name.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(Name);
+      }
+      if (Team != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Team);
+      }
+      if (Faction.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(Faction);
+      }
+      if (Relationship.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Relationship);
+      }
+      if (IsBot != false) {
+        output.WriteRawTag(40);
+        output.WriteBool(IsBot);
+      }
+      if (InternalName.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(InternalName);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Name.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(Name);
+      }
+      if (Team != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Team);
+      }
+      if (Faction.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(Faction);
+      }
+      if (Relationship.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Relationship);
+      }
+      if (IsBot != false) {
+        output.WriteRawTag(40);
+        output.WriteBool(IsBot);
+      }
+      if (InternalName.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(InternalName);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Name.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
+      }
+      if (Team != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Team);
+      }
+      if (Faction.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Faction);
+      }
+      if (Relationship.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Relationship);
+      }
+      if (IsBot != false) {
+        size += 1 + 1;
+      }
+      if (InternalName.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(InternalName);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(RlPlayerInfo other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Name.Length != 0) {
+        Name = other.Name;
+      }
+      if (other.Team != 0) {
+        Team = other.Team;
+      }
+      if (other.Faction.Length != 0) {
+        Faction = other.Faction;
+      }
+      if (other.Relationship.Length != 0) {
+        Relationship = other.Relationship;
+      }
+      if (other.IsBot != false) {
+        IsBot = other.IsBot;
+      }
+      if (other.InternalName.Length != 0) {
+        InternalName = other.InternalName;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            Name = input.ReadString();
+            break;
+          }
+          case 16: {
+            Team = input.ReadInt32();
+            break;
+          }
+          case 26: {
+            Faction = input.ReadString();
+            break;
+          }
+          case 34: {
+            Relationship = input.ReadString();
+            break;
+          }
+          case 40: {
+            IsBot = input.ReadBool();
+            break;
+          }
+          case 50: {
+            InternalName = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            Name = input.ReadString();
+            break;
+          }
+          case 16: {
+            Team = input.ReadInt32();
+            break;
+          }
+          case 26: {
+            Faction = input.ReadString();
+            break;
+          }
+          case 34: {
+            Relationship = input.ReadString();
+            break;
+          }
+          case 40: {
+            IsBot = input.ReadBool();
+            break;
+          }
+          case 50: {
+            InternalName = input.ReadString();
+            break;
+          }
         }
       }
     }
@@ -1107,7 +1522,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[1]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[2]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1490,7 +1905,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[2]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[3]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2073,7 +2488,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[3]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[4]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2982,7 +3397,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[4]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[5]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3828,7 +4243,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[5]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[6]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4220,7 +4635,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[6]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[7]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4498,7 +4913,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[7]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[8]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4685,7 +5100,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[8]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[9]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5163,7 +5578,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[9]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5595,7 +6010,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[10]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[11]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5796,7 +6211,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[11]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6131,7 +6546,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[12]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[13]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6412,7 +6827,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[13]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[14]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6610,7 +7025,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[14]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[15]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6808,7 +7223,7 @@ namespace OpenRA.Mods.Common.RL {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[15]; }
+      get { return global::OpenRA.Mods.Common.RL.RlBridgeReflection.Descriptor.MessageTypes[16]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

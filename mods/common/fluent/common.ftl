@@ -208,6 +208,10 @@ label-chat-availability =
 ## LobbyLogic, ServerListLogic
 label-bot-player = AI Player
 
+## BotPreparationLogic
+label-bot-preparation-title = Preparing bots
+label-bot-preparation-status = { $bot } is getting ready ({ $seconds }s)
+
 ## IngameMenuLogic
 menu-ingame =
     .leave = Leave

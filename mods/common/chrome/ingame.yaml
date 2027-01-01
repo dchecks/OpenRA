@@ -60,6 +60,30 @@ Container@INGAME_ROOT:
 					Y: 40
 				Container@PLAYER_ROOT:
 				Container@PERF_ROOT:
+		Container@BOT_PREPARATION:
+			Logic: BotPreparationLogic
+			Width: WINDOW_WIDTH
+			Height: WINDOW_HEIGHT
+			Children:
+				ColorBlock@BACKGROUND:
+					Width: WINDOW_WIDTH
+					Height: WINDOW_HEIGHT
+					Color: 000000
+				Label@TITLE:
+					X: (WINDOW_WIDTH - WIDTH) / 2
+					Y: WINDOW_HEIGHT / 2 - 60
+					Width: 600
+					Height: 30
+					Font: BigBold
+					Align: Center
+					Text: label-bot-preparation-title
+				Label@STATUS:
+					X: (WINDOW_WIDTH - WIDTH) / 2
+					Y: WINDOW_HEIGHT / 2 - 10
+					Width: 600
+					Height: 25
+					Font: Regular
+					Align: Center
 		Container@MENU_ROOT:
 		TooltipContainer@TOOLTIP_CONTAINER:
 		MouseAttachment@MOUSE_ATTATCHMENT:

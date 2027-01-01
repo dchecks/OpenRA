@@ -124,6 +124,8 @@ namespace OpenRA.Mods.Common.Traits
 
 		bool lobbyGame;
 		Process agentProcess;
+		volatile bool preparing;
+		long preparingSince;
 
 		// Fast-forward: when > 0, game runs at max speed until this tick is reached.
 		// Volatile: written by gRPC thread in RequestFastAdvance, read by game thread in Tick.
@@ -271,7 +273,17 @@ namespace OpenRA.Mods.Common.Traits
 			if (lobbyGame)
 			{
 				agentProcess = LaunchOpenraRl(episodeId, "attach", info.Type, "--session", episodeId);
-				Log.Write("rl-bridge", $"{episodeId}: Game not paused reason=lobby_game");
+				if (agentProcess != null)
+				{
+					preparing = true;
+					preparingSince = Game.RunTime;
+					agentProcess.EnableRaisingEvents = true;
+					agentProcess.Exited += (_, _) => Game.RunAfterTick(() => FinishPreparing("agent_exited"));
+					world.SetPauseState(true);
+					Log.Write("rl-bridge", $"{episodeId}: Game held while the bot prepares");
+				}
+				else
+					Log.Write("rl-bridge", $"{episodeId}: Game not held reason=agent_not_started");
 			}
 			else
 			{
@@ -377,6 +389,49 @@ namespace OpenRA.Mods.Common.Traits
 			pendingAdvanceResult?.TrySetCanceled();
 
 			Log.Write("rl-bridge", $"Session {episodeId} deactivated");
+		}
+
+		public static IEnumerable<(string Name, int Seconds)> PreparingBots(World world)
+		{
+			return world.Players
+				.SelectMany(p => p.PlayerActor.TraitsImplementing<ExternalBotBridge>())
+				.Where(b => b.preparing)
+				.Select(b => (b.info.Name, (int)((Game.RunTime - b.preparingSince) / 1000)));
+		}
+
+		internal Task<RLProto.GameObservation> Observe()
+		{
+			var observation = new TaskCompletionSource<RLProto.GameObservation>(TaskCreationOptions.RunContinuationsAsynchronously);
+			Game.RunAfterTick(() =>
+			{
+				try
+				{
+					observation.TrySetResult(observationSerializer.Serialize(world.WorldTick));
+				}
+				catch (Exception e)
+				{
+					observation.TrySetException(e);
+				}
+			});
+
+			return observation.Task;
+		}
+
+		void FinishPreparing(string reason)
+		{
+			if (!preparing || world.Disposing)
+				return;
+
+			preparing = false;
+			Log.Write("rl-bridge", $"{episodeId}: Bot ready reason={reason} after {(Game.RunTime - preparingSince) / 1000}s");
+			if (PreparingBots(world).Any())
+			{
+				Log.Write("rl-bridge", $"{episodeId}: Game still held reason=other_bots_preparing");
+				return;
+			}
+
+			world.SetPauseState(false);
+			Log.Write("rl-bridge", $"{episodeId}: All bots ready, game started");
 		}
 
 		void EndFastForward()
@@ -634,6 +689,7 @@ namespace OpenRA.Mods.Common.Traits
 			if (lobbyGame)
 			{
 				Log.Write("rl-bridge", $"{episodeId}: RL agent connected");
+				Game.RunAfterTick(() => FinishPreparing("agent_ready"));
 				return;
 			}
 

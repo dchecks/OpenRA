@@ -75,6 +75,7 @@ namespace OpenRA.Mods.Common.Traits
 
 			SerializeOwnedActors(obs);
 			SerializeVisibleEnemies(obs);
+			SerializePlayers(obs);
 			SerializeProduction(obs);
 			SerializeSpatialMap(obs);
 
@@ -408,6 +409,25 @@ namespace OpenRA.Mods.Common.Traits
 				Height = world.Map.MapSize.Y,
 				MapName = world.Map.Title ?? "",
 			};
+		}
+
+		void SerializePlayers(RLProto.GameObservation obs)
+		{
+			foreach (var p in world.Players)
+			{
+				if (!p.Playable)
+					continue;
+
+				obs.Players.Add(new RLProto.RlPlayerInfo
+				{
+					Name = p.ResolvedPlayerName,
+					Team = world.LobbyInfo.ClientWithIndex(p.ClientIndex)?.Team ?? 0,
+					Faction = p.DisplayFaction.InternalName,
+					Relationship = p == player ? "self" : player.RelationshipWith(p).ToString().ToLowerInvariant(),
+					IsBot = p.IsBot,
+					InternalName = p.InternalName,
+				});
+			}
 		}
 
 		void SerializeSpatialMap(RLProto.GameObservation obs)
