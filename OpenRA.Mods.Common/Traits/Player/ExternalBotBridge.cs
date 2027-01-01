@@ -1010,6 +1010,12 @@ namespace OpenRA.Mods.Common.Traits
 			if (!agentConnected)
 				OnAgentConnected();
 
+			if (!MultiSessionMode && (world.IsGameOver || player.WinState != WinState.Undefined))
+			{
+				Log.Write("rl-bridge", $"{episodeId}: Advance refused reason=game_over win_state={player.WinState}");
+				return await Observe();
+			}
+
 			var n = Math.Max(1, Math.Min(ticks, 5000));
 
 			// Configure server-side interrupt detection

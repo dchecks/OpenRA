@@ -66,10 +66,10 @@ namespace OpenRA.Mods.Common.Traits
 				Economy = SerializeEconomy(),
 				Military = SerializeMilitary(),
 				MapInfo = SerializeMapInfo(),
-				Done = world.IsGameOver,
+				Done = world.IsGameOver || player.WinState != WinState.Undefined,
 			};
 
-			if (world.IsGameOver)
+			if (obs.Done)
 			{
 				obs.Result = player.WinState == WinState.Won ? "win"
 					: player.WinState == WinState.Lost ? "lose"
