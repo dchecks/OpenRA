@@ -273,13 +273,22 @@ namespace OpenRA.Mods.Common.Traits
 
 			if (lobbyGame)
 			{
-				agentProcess = LaunchOpenraRl(episodeId, "attach", info.Type, "--session", episodeId);
-				if (agentProcess != null)
+				var devBot = Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && launch.DevBot == p.InternalName;
+				if (devBot)
+					Log.Write("rl-bridge", $"{episodeId}: Bot process not started reason=dev_bot slot={p.InternalName}");
+				else
+					agentProcess = LaunchOpenraRl(episodeId, "attach", info.Type, "--session", episodeId);
+
+				if (devBot || agentProcess != null)
 				{
 					preparing = true;
 					preparingSince = Game.RunTime;
-					agentProcess.EnableRaisingEvents = true;
-					agentProcess.Exited += (_, _) => Game.RunAfterTick(() => FinishPreparing("agent_exited"));
+					if (agentProcess != null)
+					{
+						agentProcess.EnableRaisingEvents = true;
+						agentProcess.Exited += (_, _) => Game.RunAfterTick(() => FinishPreparing("agent_exited"));
+					}
+
 					world.SetPauseState(true);
 					Log.Write("rl-bridge", $"{episodeId}: Game held while the bot prepares");
 				}
@@ -392,7 +401,7 @@ namespace OpenRA.Mods.Common.Traits
 			Log.Write("rl-bridge", $"Session {episodeId} deactivated");
 		}
 
-		static bool IsLobbyGame => !MultiSessionMode && Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && string.IsNullOrEmpty(launch.Bots);
+		static bool IsLobbyGame => !MultiSessionMode && Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && (string.IsNullOrEmpty(launch.Bots) || !string.IsNullOrEmpty(launch.DevBot));
 
 		public static bool HasLobbyBots(Session lobby, ModData modData)
 		{

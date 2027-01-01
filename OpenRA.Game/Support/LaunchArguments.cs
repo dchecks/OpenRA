@@ -37,6 +37,9 @@ namespace OpenRA
 		[Desc("Start in multi-session RL mode. A single process hosts multiple concurrent game sessions via gRPC.")]
 		public string MultiSession;
 
+		[Desc("Slot (e.g. Multi0) whose external bot is run by the developer instead of being started by the game. Used with Map and Bots; the game plays at normal speed like a lobby game.")]
+		public string DevBot;
+
 		public LaunchArguments(Arguments args)
 		{
 			if (args == null)
