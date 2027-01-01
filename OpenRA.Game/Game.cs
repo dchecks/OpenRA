@@ -354,15 +354,15 @@ namespace OpenRA
 			InitializeSettings(args);
 
 			Log.AddChannel("perf", "perf.log");
-			Log.AddChannel("debug", "debug.log");
+			Log.AddChannel("debug", "debug.log", true);
 			Log.AddChannel("server", "server.log", true);
 			Log.AddChannel("sound", "sound.log");
 			Log.AddChannel("graphics", "graphics.log");
 			Log.AddChannel("geoip", "geoip.log");
 			Log.AddChannel("nat", "nat.log");
 			Log.AddChannel("client", "client.log");
-			Log.AddChannel("rl-bridge", "rl-bridge.log");
-			Log.AddChannel("rl-agent", "rl-agent.log");
+			Log.AddChannel("rl-bridge", "rl-bridge.log", true);
+			Log.AddChannel("rl-agent", "rl-agent.log", true);
 
 			var platforms = new[] { Settings.Game.Platform, "Default", null };
 			foreach (var p in platforms)

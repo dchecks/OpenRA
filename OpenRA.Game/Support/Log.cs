@@ -111,7 +111,7 @@ namespace OpenRA
 				writer.WriteLine(item.Text);
 			else
 			{
-				var timestamp = DateTime.Now.ToString(Game.Settings.Server.TimestampFormat, CultureInfo.CurrentCulture);
+				var timestamp = DateTime.UtcNow.ToString(Game.Settings.Server.TimestampFormat, CultureInfo.CurrentCulture);
 				writer.WriteLine("[{0}] {1}", timestamp, item.Text);
 			}
 		}
