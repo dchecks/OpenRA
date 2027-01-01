@@ -65,11 +65,11 @@ namespace OpenRA.Mods.Common.Traits
 
 		void ITick.Tick(Actor self)
 		{
-			if (!announcementHeld)
+			if (!announcementHeld || ExternalBotBridge.PreparingBots(self.World).Any())
 				return;
 
 			announcementHeld = false;
-			Log.Write("debug", "Start announcement played after bots were ready");
+			Log.Write("debug", $"Start announcement played at tick {self.World.WorldTick} after bots were ready");
 			Announce(self.World);
 		}
 
