@@ -1,6 +1,6 @@
 ^ExistsInWorld:
 	AppearsOnRadar:
-	DevBotInvulnerable:
+	DevInvincible:
 	CombatDebugOverlay:
 	GivesExperience:
 		PlayerExperienceModifier: 1

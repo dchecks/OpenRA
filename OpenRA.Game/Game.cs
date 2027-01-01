@@ -1023,7 +1023,7 @@ namespace OpenRA
 			benchmark = new Benchmark(prefix);
 		}
 
-		public static void LoadMap(string launchMap, string launchBots = null)
+		public static void LoadMap(string launchMap, string launchBots = null, string launchDevBot = null)
 		{
 			var orders = new List<Order>();
 
@@ -1045,6 +1045,9 @@ namespace OpenRA
 			}
 
 			orders.Add(Order.Command("option gamespeed default"));
+			if (!string.IsNullOrEmpty(launchDevBot))
+				orders.Add(Order.Command("option cheats True"));
+
 			orders.Add(Order.Command($"state {Session.ClientState.Ready}"));
 
 			var map = ModData.MapCache.SingleOrDefault(m => m.Uid == launchMap || Path.GetFileName(m.PackageName) == launchMap);

@@ -11,6 +11,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using OpenRA.Mods.Common.LoadScreens;
 using OpenRA.Primitives;
 using OpenRA.Traits;
 
@@ -102,6 +103,9 @@ namespace OpenRA.Mods.Common.Traits
 		[Sync]
 		bool buildAnywhere;
 
+		[Sync]
+		bool invincible;
+
 		public bool FastCharge => Enabled && fastCharge;
 		public bool AllTech => Enabled && allTech;
 		public bool FastBuild => Enabled && fastBuild;
@@ -109,6 +113,7 @@ namespace OpenRA.Mods.Common.Traits
 		public bool PathDebug => Enabled && pathDebug;
 		public bool UnlimitedPower => Enabled && unlimitedPower;
 		public bool BuildAnywhere => Enabled && buildAnywhere;
+		public bool Invincible => Enabled && invincible;
 
 		bool enableAll;
 
@@ -127,6 +132,9 @@ namespace OpenRA.Mods.Common.Traits
 		{
 			Enabled = self.World.LobbyInfo.NonBotPlayers.Count() == 1 || self.World.LobbyInfo.GlobalSettings
 				.OptionOrDefault("cheats", info.CheckboxEnabled);
+
+			invincible = Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && launch.DevBot == self.Owner.InternalName;
+			Log.Write("debug", $"{self.Owner.InternalName}: Developer mode enabled={Enabled} invincible={invincible}");
 		}
 
 		public void ResolveOrder(Actor self, Order order)
@@ -243,6 +251,12 @@ namespace OpenRA.Mods.Common.Traits
 					break;
 				}
 
+				case "DevInvincible":
+				{
+					invincible ^= true;
+					break;
+				}
+
 				case "DevPlayerExperience":
 				{
 					self.Owner.PlayerActor.TraitOrDefault<PlayerExperience>()?.GiveExperience((int)order.ExtraData);
@@ -275,6 +289,7 @@ namespace OpenRA.Mods.Common.Traits
 					return;
 			}
 
+			Log.Write("debug", $"{self.Owner.InternalName}: Cheat used cheat={order.OrderString}{debugSuffix}");
 			TextNotificationsManager.Debug(FluentProvider.GetMessage(CheatUsed,
 				"cheat", order.OrderString,
 				"player", self.Owner.ResolvedPlayerName,

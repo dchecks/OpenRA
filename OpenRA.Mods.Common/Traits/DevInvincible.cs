@@ -9,30 +9,28 @@
  */
 #endregion
 
-using OpenRA.Mods.Common.LoadScreens;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Common.Traits
 {
-	[Desc("Actors owned by the player in the Launch.DevBot slot take no damage, so a bot under development can't be killed.")]
-	public class DevBotInvulnerableInfo : TraitInfo
+	[Desc("Takes no damage while the owner's invincible cheat is on.")]
+	public class DevInvincibleInfo : TraitInfo
 	{
-		public override object Create(ActorInitializer init) { return new DevBotInvulnerable(init.Self); }
+		public override object Create(ActorInitializer init) { return new DevInvincible(init.Self); }
 	}
 
-	public class DevBotInvulnerable : IDamageModifier
+	public class DevInvincible : IDamageModifier
 	{
 		readonly Actor self;
 
-		public DevBotInvulnerable(Actor self)
+		public DevInvincible(Actor self)
 		{
 			this.self = self;
 		}
 
 		int IDamageModifier.GetDamageModifier(Actor attacker, Damage damage)
 		{
-			var devBot = Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && !string.IsNullOrEmpty(launch.DevBot) && launch.DevBot == self.Owner.InternalName;
-			return devBot ? 0 : 100;
+			return self.Owner.PlayerActor.Trait<DeveloperMode>().Invincible ? 0 : 100;
 		}
 	}
 }
