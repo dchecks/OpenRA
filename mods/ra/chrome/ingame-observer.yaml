@@ -221,6 +221,93 @@ Container@OBSERVER_WIDGETS:
 					VisualHeight: 0
 					Text: button-observer-widgets-maximum.label
 					Font: TinyBold
+		Image@CHEAT_BAR:
+			Logic: ObserverCheatsLogic
+			X: WINDOW_WIDTH - 250
+			Y: 337
+			Width: 238
+			Height: 40
+			ImageCollection: sidebar-observer
+			ImageName: replay-bottom
+			ClickThrough: false
+			Children:
+				Button@BUTTON_INVINCIBLE:
+					X: 8
+					Y: 8
+					Width: 30
+					Height: 22
+					Background: sidebar-button-observer
+					TooltipText: button-observer-widgets-invincible.tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					VisualHeight: 0
+					Text: button-observer-widgets-invincible.label
+					Font: TinyBold
+				Button@BUTTON_FAST_BUILD:
+					X: 40
+					Y: 8
+					Width: 30
+					Height: 22
+					Background: sidebar-button-observer
+					TooltipText: button-observer-widgets-fast-build.tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					VisualHeight: 0
+					Text: button-observer-widgets-fast-build.label
+					Font: TinyBold
+				Button@BUTTON_FAST_CHARGE:
+					X: 72
+					Y: 8
+					Width: 30
+					Height: 22
+					Background: sidebar-button-observer
+					TooltipText: button-observer-widgets-fast-charge.tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					VisualHeight: 0
+					Text: button-observer-widgets-fast-charge.label
+					Font: TinyBold
+				Button@BUTTON_UNLIMITED_POWER:
+					X: 104
+					Y: 8
+					Width: 30
+					Height: 22
+					Background: sidebar-button-observer
+					TooltipText: button-observer-widgets-unlimited-power.tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					VisualHeight: 0
+					Text: button-observer-widgets-unlimited-power.label
+					Font: TinyBold
+				Button@BUTTON_BUILD_ANYWHERE:
+					X: 136
+					Y: 8
+					Width: 30
+					Height: 22
+					Background: sidebar-button-observer
+					TooltipText: button-observer-widgets-build-anywhere.tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					VisualHeight: 0
+					Text: button-observer-widgets-build-anywhere.label
+					Font: TinyBold
+				Button@BUTTON_ALL_TECH:
+					X: 168
+					Y: 8
+					Width: 30
+					Height: 22
+					Background: sidebar-button-observer
+					TooltipText: button-observer-widgets-all-tech.tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					VisualHeight: 0
+					Text: button-observer-widgets-all-tech.label
+					Font: TinyBold
+				Button@BUTTON_GIVE_CASH:
+					X: 200
+					Y: 8
+					Width: 30
+					Height: 22
+					Background: sidebar-button-observer
+					TooltipText: button-observer-widgets-give-cash.tooltip
+					TooltipContainer: TOOLTIP_CONTAINER
+					VisualHeight: 0
+					Text: button-observer-widgets-give-cash.label
+					Font: TinyBold
 		Container@INGAME_OBSERVERSTATS_BG:
 			Logic: ObserverStatsLogic
 				StatisticsNoneKey: StatisticsNone

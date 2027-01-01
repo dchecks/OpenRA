@@ -22,6 +22,34 @@ button-observer-widgets-maximum =
     .tooltip = Maximum speed
     .label = MAX
 
+button-observer-widgets-invincible =
+    .tooltip = Invincible
+    .label = INV
+
+button-observer-widgets-fast-build =
+    .tooltip = Fast Build
+    .label = BLD
+
+button-observer-widgets-fast-charge =
+    .tooltip = Fast Charge
+    .label = CHG
+
+button-observer-widgets-unlimited-power =
+    .tooltip = Unlimited Power
+    .label = PWR
+
+button-observer-widgets-build-anywhere =
+    .tooltip = Build Anywhere
+    .label = ANY
+
+button-observer-widgets-all-tech =
+    .tooltip = All Tech
+    .label = TECH
+
+button-observer-widgets-give-cash =
+    .tooltip = Give $20,000
+    .label = $
+
 label-basic-stats-player-header = Player
 label-basic-stats-cash-header = Cash
 label-basic-stats-power-header = Power
