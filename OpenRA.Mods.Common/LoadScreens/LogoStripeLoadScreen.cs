@@ -18,7 +18,7 @@ using OpenRA.Primitives;
 
 namespace OpenRA.Mods.Common.LoadScreens
 {
-	public sealed class LogoStripeLoadScreen : SheetLoadScreen
+	public class LogoStripeLoadScreen : SheetLoadScreen
 	{
 		[FluentReference]
 		const string Loading = "loadscreen-loading";

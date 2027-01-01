@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System.Linq;
 using OpenRA.Graphics;
 using OpenRA.Traits;
 
@@ -38,9 +39,10 @@ namespace OpenRA.Mods.Common.Traits
 		public override object Create(ActorInitializer init) { return new StartGameNotification(this); }
 	}
 
-	sealed class StartGameNotification : IPostWorldLoaded, INotifyGameLoaded, INotifyGameSaved
+	sealed class StartGameNotification : IPostWorldLoaded, ITick, INotifyGameLoaded, INotifyGameSaved
 	{
 		readonly StartGameNotificationInfo info;
+		bool announcementHeld;
 		public StartGameNotification(StartGameNotificationInfo info)
 		{
 			this.info = info;
@@ -48,11 +50,33 @@ namespace OpenRA.Mods.Common.Traits
 
 		void IPostWorldLoaded.PostWorldLoaded(World world, WorldRenderer wr)
 		{
-			if (!world.IsLoadingGameSave)
+			if (world.IsLoadingGameSave)
+				return;
+
+			if (ExternalBotBridge.PreparingBots(world).Any())
 			{
-				Game.Sound.PlayNotification(world.Map.Rules, null, "Speech", info.Notification, world.RenderPlayer?.Faction.InternalName);
-				TextNotificationsManager.AddTransientLine(null, info.TextNotification);
+				announcementHeld = true;
+				Log.Write("debug", "Start announcement held reason=bots_preparing");
+				return;
 			}
+
+			Announce(world);
+		}
+
+		void ITick.Tick(Actor self)
+		{
+			if (!announcementHeld)
+				return;
+
+			announcementHeld = false;
+			Log.Write("debug", "Start announcement played after bots were ready");
+			Announce(self.World);
+		}
+
+		void Announce(World world)
+		{
+			Game.Sound.PlayNotification(world.Map.Rules, null, "Speech", info.Notification, world.RenderPlayer?.Faction.InternalName);
+			TextNotificationsManager.AddTransientLine(null, info.TextNotification);
 		}
 
 		void INotifyGameLoaded.GameLoaded(World world)

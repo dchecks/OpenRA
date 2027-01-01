@@ -208,7 +208,7 @@ Hotkeys:
 	common|hotkeys/control-groups.yaml
 	ra|hotkeys.yaml
 
-LoadScreen: LogoStripeLoadScreen
+LoadScreen: LobbyBotLoadScreen
 	Image: ra|uibits/loadscreen.png
 	Image2x: ra|uibits/loadscreen-2x.png
 	Image3x: ra|uibits/loadscreen-3x.png

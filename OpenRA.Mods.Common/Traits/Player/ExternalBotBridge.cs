@@ -25,6 +25,7 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using OpenRA.Mods.Common.LoadScreens;
+using OpenRA.Network;
 using OpenRA.Traits;
 using RLProto = OpenRA.Mods.Common.RL;
 
@@ -267,7 +268,7 @@ namespace OpenRA.Mods.Common.Traits
 			// Register in the session registry
 			Sessions[episodeId] = this;
 
-			lobbyGame = !MultiSessionMode && Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && string.IsNullOrEmpty(launch.Bots);
+			lobbyGame = IsLobbyGame;
 			Log.Write("rl-bridge", $"{episodeId}: ExternalBotBridge activated for player {p.InternalName} type={info.Type} lobbyGame={lobbyGame}");
 
 			if (lobbyGame)
@@ -389,6 +390,13 @@ namespace OpenRA.Mods.Common.Traits
 			pendingAdvanceResult?.TrySetCanceled();
 
 			Log.Write("rl-bridge", $"Session {episodeId} deactivated");
+		}
+
+		static bool IsLobbyGame => !MultiSessionMode && Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && string.IsNullOrEmpty(launch.Bots);
+
+		public static bool HasLobbyBots(Session lobby, ModData modData)
+		{
+			return IsLobbyGame && lobby.Clients.Any(c => c.Bot != null && modData.DefaultRules.Actors[SystemActors.Player].TraitInfos<ExternalBotBridgeInfo>().Any(b => b.Type == c.Bot));
 		}
 
 		public static IEnumerable<(string Name, int Seconds)> PreparingBots(World world)

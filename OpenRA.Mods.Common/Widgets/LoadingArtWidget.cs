@@ -9,61 +9,29 @@
  */
 #endregion
 
-using System;
-using System.IO;
-using OpenRA.FileFormats;
-using OpenRA.Graphics;
-using OpenRA.Primitives;
 using OpenRA.Widgets;
 
 namespace OpenRA.Mods.Common.Widgets
 {
 	public class LoadingArtWidget : Widget
 	{
-		const string ArtFolder = "loading-screens";
+		readonly World world;
 
-		Sheet sheet;
-		Sprite art;
-
-		public override void Initialize(WidgetArgs args)
+		[ObjectCreator.UseCtor]
+		public LoadingArtWidget(World world)
 		{
-			base.Initialize(args);
-
-			var folder = Path.Combine(Platform.SupportDir, ArtFolder);
-			var files = Directory.Exists(folder) ? Directory.GetFiles(folder, "*.png") : Array.Empty<string>();
-			if (files.Length == 0)
-			{
-				Log.Write("debug", $"No loading art in {folder}");
-				return;
-			}
-
-			var file = files.Random(Game.CosmeticRandom);
-			Png png;
-			using (var stream = File.OpenRead(file))
-				png = new Png(stream);
-
-			sheet = new Sheet(SheetType.BGRA, new Size(Exts.NextPowerOf2(png.Width), Exts.NextPowerOf2(png.Height)));
-			art = new Sprite(sheet, new Rectangle(0, 0, png.Width, png.Height), TextureChannel.RGBA);
-			OpenRA.Graphics.Util.FastCopyIntoSprite(art, png);
-			sheet.ReleaseBuffer();
-			Log.Write("debug", $"Loading art {file} {png.Width}x{png.Height}");
+			this.world = world;
 		}
 
 		public override void Draw()
 		{
-			if (art == null)
-				return;
-
-			var location = new float2(
-				RenderOrigin.X + (Bounds.Width - art.Bounds.Width) / 2,
-				RenderOrigin.Y + (Bounds.Height - art.Bounds.Height) / 2);
-			Game.Renderer.RgbaSpriteRenderer.DrawSprite(art, location);
+			LoadingArt.ForGame(world.LobbyInfo.GlobalSettings.RandomSeed)?.Draw(RenderBounds);
 		}
 
 		public override void Removed()
 		{
 			base.Removed();
-			sheet?.Dispose();
+			LoadingArt.Release();
 		}
 	}
 }

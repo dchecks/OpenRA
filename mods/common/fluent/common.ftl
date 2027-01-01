@@ -211,6 +211,7 @@ label-bot-player = AI Player
 ## BotPreparationLogic
 label-bot-preparation-title = Preparing bots
 label-bot-preparation-status = { $bot } is getting ready ({ $seconds }s)
+label-bot-preparation-loading-map = Loading map
 
 ## IngameMenuLogic
 menu-ingame =
