@@ -54,11 +54,10 @@ namespace OpenRA.Mods.Common.Widgets
 			if (art == null)
 				return;
 
-			var scale = Math.Min((float)Bounds.Width / art.Bounds.Width, (float)Bounds.Height / art.Bounds.Height);
 			var location = new float2(
-				RenderOrigin.X + (Bounds.Width - art.Bounds.Width * scale) / 2,
-				RenderOrigin.Y + (Bounds.Height - art.Bounds.Height * scale) / 2);
-			Game.Renderer.RgbaSpriteRenderer.DrawSprite(art, location, scale);
+				RenderOrigin.X + (Bounds.Width - art.Bounds.Width) / 2,
+				RenderOrigin.Y + (Bounds.Height - art.Bounds.Height) / 2);
+			Game.Renderer.RgbaSpriteRenderer.DrawSprite(art, location);
 		}
 
 		public override void Removed()
