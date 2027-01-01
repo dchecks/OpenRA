@@ -214,9 +214,11 @@ namespace OpenRA.Mods.Common.Traits
 					var isBuilding = actor.Info.HasTraitInfo<BuildingInfo>();
 					if (isBuilding) buildingCount++;
 					// Check if visible through shroud/fog
-					if (player.Shroud.IsVisible(actor.CenterPosition))
+					if (CanSee(actor))
 					{
-						RevealFaction(actor.Owner);
+						if (actor.TraitsImplementing<ITooltip>().Any(tooltip => tooltip.TooltipInfo.IsOwnerRowVisible))
+							RevealFaction(actor.Owner);
+
 						var health = actor.TraitOrDefault<Health>();
 						var hpPercent = health != null ? (float)health.HP / health.MaxHP : 1f;
 
@@ -239,6 +241,16 @@ namespace OpenRA.Mods.Common.Traits
 			}
 			if (obs.Tick % 500 == 0 || obs.Tick < 10)
 				Log.Write("rl-bridge", $"Tick {obs.Tick}: {enemyCount} enemy actors, {buildingCount} buildings, {obs.VisibleEnemyBuildings.Count} visible bldgs");
+		}
+
+		bool CanSee(Actor actor)
+		{
+			return actor.CanBeViewedByPlayer(player) && actor.TraitsImplementing<ITooltip>().Any();
+		}
+
+		internal string FactionOf(Player other)
+		{
+			return other == player || player.RelationshipWith(other) == PlayerRelationship.Ally || revealedPlayers.Contains(other) ? other.Faction.InternalName : other.DisplayFaction.InternalName;
 		}
 
 		void RevealFaction(Player owner)
@@ -438,7 +450,7 @@ namespace OpenRA.Mods.Common.Traits
 				{
 					Name = p.ResolvedPlayerName.Trim(),
 					Team = world.LobbyInfo.ClientWithIndex(p.ClientIndex)?.Team ?? 0,
-					Faction = player.RelationshipWith(p) == PlayerRelationship.Ally || revealedPlayers.Contains(p) ? p.Faction.InternalName : p.DisplayFaction.InternalName,
+					Faction = FactionOf(p),
 					Relationship = p == player ? "self" : player.RelationshipWith(p).ToString().ToLowerInvariant(),
 					IsBot = p.IsBot,
 					InternalName = p.InternalName,
@@ -494,7 +506,7 @@ namespace OpenRA.Mods.Common.Traits
 					else if (actor != player.PlayerActor)
 						ownUnitDensity[idx]++;
 				}
-				else if (shroud.IsVisible(actor.CenterPosition))
+				else if (CanSee(actor))
 				{
 					if (actor.Info.HasTraitInfo<BuildingInfo>())
 						enemyBuildingCells[idx] = true;

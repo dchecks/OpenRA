@@ -1144,7 +1144,7 @@ namespace OpenRA.Mods.Common.Traits
 			{
 				if (p != player && !p.NonCombatant && p.Playable)
 				{
-					enemyFaction = p.Faction?.InternalName ?? "";
+					enemyFaction = observationSerializer?.FactionOf(p) ?? "";
 					break;
 				}
 			}
