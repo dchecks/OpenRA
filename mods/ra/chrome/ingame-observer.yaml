@@ -23,8 +23,9 @@ Container@OBSERVER_WIDGETS:
 					Text: label-mute-indicator
 					Contrast: true
 		SupportPowerTimer@SUPPORT_POWER_TIMER:
+			Logic: ObserverSupportPowerTimerLogic
 			X: 10
-			Y: 10
+			Y: 35
 			Order: Descending
 		Image@SIDEBAR_BACKGROUND_TOP:
 			X: WINDOW_WIDTH - 250
