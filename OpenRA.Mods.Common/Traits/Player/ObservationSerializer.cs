@@ -54,6 +54,9 @@ namespace OpenRA.Mods.Common.Traits
 			locomotor = world.WorldActor.TraitsImplementing<Locomotor>().FirstOrDefault();
 		}
 
+		const string WaterTerrainType = "Water";
+		int? waterCells;
+
 		public RLProto.GameObservation Serialize(int tick)
 		{
 			var obs = new RLProto.GameObservation
@@ -403,11 +406,13 @@ namespace OpenRA.Mods.Common.Traits
 
 		RLProto.RlMapInfo SerializeMapInfo()
 		{
+			waterCells ??= world.Map.AllCells.Count(cell => world.Map.GetTerrainInfo(cell).Type == WaterTerrainType);
 			return new RLProto.RlMapInfo
 			{
 				Width = world.Map.MapSize.X,
 				Height = world.Map.MapSize.Y,
 				MapName = world.Map.Title ?? "",
+				WaterCells = waterCells.Value,
 			};
 		}
 
@@ -420,7 +425,7 @@ namespace OpenRA.Mods.Common.Traits
 
 				obs.Players.Add(new RLProto.RlPlayerInfo
 				{
-					Name = p.ResolvedPlayerName,
+					Name = p.ResolvedPlayerName.Trim(),
 					Team = world.LobbyInfo.ClientWithIndex(p.ClientIndex)?.Team ?? 0,
 					Faction = p.DisplayFaction.InternalName,
 					Relationship = p == player ? "self" : player.RelationshipWith(p).ToString().ToLowerInvariant(),

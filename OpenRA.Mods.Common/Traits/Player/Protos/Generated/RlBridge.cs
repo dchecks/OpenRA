@@ -71,43 +71,43 @@ namespace OpenRA.Mods.Common.RL {
             "ChBSbFByb2R1Y3Rpb25JbmZvEhIKCnF1ZXVlX3R5cGUYASABKAkSDAoEaXRl",
             "bRgCIAEoCRIQCghwcm9ncmVzcxgDIAEoAhIXCg9yZW1haW5pbmdfdGlja3MY",
             "BCABKAUSFgoOcmVtYWluaW5nX2Nvc3QYBSABKAUSDgoGcGF1c2VkGAYgASgI",
-            "IjwKCVJsTWFwSW5mbxINCgV3aWR0aBgBIAEoBRIOCgZoZWlnaHQYAiABKAUS",
-            "EAoIbWFwX25hbWUYAyABKAkiMwoLQWdlbnRBY3Rpb24SJAoIY29tbWFuZHMY",
-            "ASADKAsyEi5vcGVucmEucmwuQ29tbWFuZCKxAQoHQ29tbWFuZBIlCgZhY3Rp",
-            "b24YASABKA4yFS5vcGVucmEucmwuQWN0aW9uVHlwZRIQCghhY3Rvcl9pZBgC",
-            "IAEoDRIXCg90YXJnZXRfYWN0b3JfaWQYAyABKA0SEAoIdGFyZ2V0X3gYBCAB",
-            "KAUSEAoIdGFyZ2V0X3kYBSABKAUSEQoJaXRlbV90eXBlGAYgASgJEg4KBnF1",
-            "ZXVlZBgHIAEoCBINCgV0aWNrcxgIIAEoBSKRAQoJR2FtZVN0YXRlEhIKCmVw",
-            "aXNvZGVfaWQYASABKAkSDAoEdGljaxgCIAEoBRINCgVwaGFzZRgDIAEoCRIO",
-            "CgZ3aW5uZXIYBCABKAkSFAoMcGxheWVyX2NvdW50GAUgASgFEhYKDnBsYXll",
-            "cl9mYWN0aW9uGAYgASgJEhUKDWVuZW15X2ZhY3Rpb24YByABKAkiIgoMU3Rh",
-            "dGVSZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkilQEKEkZhc3RBZHZhbmNl",
-            "UmVxdWVzdBINCgV0aWNrcxgBIAEoBRIkCghjb21tYW5kcxgCIAMoCzISLm9w",
-            "ZW5yYS5ybC5Db21tYW5kEhIKCnNlc3Npb25faWQYAyABKAkSGgoSY2hlY2tf",
-            "ZXZlbnRzX2V2ZXJ5GAQgASgFEhoKEmVuYWJsZWRfaW50ZXJydXB0cxgFIAMo",
-            "CSJEChRDcmVhdGVTZXNzaW9uUmVxdWVzdBIQCghtYXBfbmFtZRgBIAEoCRIM",
-            "CgRib3RzGAIgASgJEgwKBHNlZWQYAyABKAUiKwoVQ3JlYXRlU2Vzc2lvblJl",
-            "c3BvbnNlEhIKCnNlc3Npb25faWQYASABKAkiKwoVRGVzdHJveVNlc3Npb25S",
-            "ZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkiGAoWRGVzdHJveVNlc3Npb25S",
-            "ZXNwb25zZSrLAgoKQWN0aW9uVHlwZRIJCgVOT19PUBAAEggKBE1PVkUQARIP",
-            "CgtBVFRBQ0tfTU9WRRACEgoKBkFUVEFDSxADEggKBFNUT1AQBBILCgdIQVJW",
-            "RVNUEAUSCQoFQlVJTEQQBhIJCgVUUkFJThAHEgoKBkRFUExPWRAIEggKBFNF",
-            "TEwQCRIKCgZSRVBBSVIQChISCg5QTEFDRV9CVUlMRElORxALEhUKEUNBTkNF",
-            "TF9QUk9EVUNUSU9OEAwSEwoPU0VUX1JBTExZX1BPSU5UEA0SCQoFR1VBUkQQ",
-            "DhIOCgpTRVRfU1RBTkNFEA8SEwoPRU5URVJfVFJBTlNQT1JUEBASCgoGVU5M",
-            "T0FEEBESDgoKUE9XRVJfRE9XThASEg8KC1NFVF9QUklNQVJZEBMSDQoJU1VS",
-            "UkVOREVSEBQSEAoMRkFTVF9BRFZBTkNFEBUywQMKCFJMQnJpZGdlEkUKC0dh",
-            "bWVTZXNzaW9uEhYub3BlbnJhLnJsLkFnZW50QWN0aW9uGhoub3BlbnJhLnJs",
-            "LkdhbWVPYnNlcnZhdGlvbigBMAESOQoIR2V0U3RhdGUSFy5vcGVucmEucmwu",
-            "U3RhdGVSZXF1ZXN0GhQub3BlbnJhLnJsLkdhbWVTdGF0ZRI+CgdPYnNlcnZl",
-            "Ehcub3BlbnJhLnJsLlN0YXRlUmVxdWVzdBoaLm9wZW5yYS5ybC5HYW1lT2Jz",
-            "ZXJ2YXRpb24SSAoLRmFzdEFkdmFuY2USHS5vcGVucmEucmwuRmFzdEFkdmFu",
-            "Y2VSZXF1ZXN0Ghoub3BlbnJhLnJsLkdhbWVPYnNlcnZhdGlvbhJSCg1DcmVh",
-            "dGVTZXNzaW9uEh8ub3BlbnJhLnJsLkNyZWF0ZVNlc3Npb25SZXF1ZXN0GiAu",
-            "b3BlbnJhLnJsLkNyZWF0ZVNlc3Npb25SZXNwb25zZRJVCg5EZXN0cm95U2Vz",
-            "c2lvbhIgLm9wZW5yYS5ybC5EZXN0cm95U2Vzc2lvblJlcXVlc3QaIS5vcGVu",
-            "cmEucmwuRGVzdHJveVNlc3Npb25SZXNwb25zZUIYqgIVT3BlblJBLk1vZHMu",
-            "Q29tbW9uLlJMYgZwcm90bzM="));
+            "IlEKCVJsTWFwSW5mbxINCgV3aWR0aBgBIAEoBRIOCgZoZWlnaHQYAiABKAUS",
+            "EAoIbWFwX25hbWUYAyABKAkSEwoLd2F0ZXJfY2VsbHMYBCABKAUiMwoLQWdl",
+            "bnRBY3Rpb24SJAoIY29tbWFuZHMYASADKAsyEi5vcGVucmEucmwuQ29tbWFu",
+            "ZCKxAQoHQ29tbWFuZBIlCgZhY3Rpb24YASABKA4yFS5vcGVucmEucmwuQWN0",
+            "aW9uVHlwZRIQCghhY3Rvcl9pZBgCIAEoDRIXCg90YXJnZXRfYWN0b3JfaWQY",
+            "AyABKA0SEAoIdGFyZ2V0X3gYBCABKAUSEAoIdGFyZ2V0X3kYBSABKAUSEQoJ",
+            "aXRlbV90eXBlGAYgASgJEg4KBnF1ZXVlZBgHIAEoCBINCgV0aWNrcxgIIAEo",
+            "BSKRAQoJR2FtZVN0YXRlEhIKCmVwaXNvZGVfaWQYASABKAkSDAoEdGljaxgC",
+            "IAEoBRINCgVwaGFzZRgDIAEoCRIOCgZ3aW5uZXIYBCABKAkSFAoMcGxheWVy",
+            "X2NvdW50GAUgASgFEhYKDnBsYXllcl9mYWN0aW9uGAYgASgJEhUKDWVuZW15",
+            "X2ZhY3Rpb24YByABKAkiIgoMU3RhdGVSZXF1ZXN0EhIKCnNlc3Npb25faWQY",
+            "ASABKAkilQEKEkZhc3RBZHZhbmNlUmVxdWVzdBINCgV0aWNrcxgBIAEoBRIk",
+            "Cghjb21tYW5kcxgCIAMoCzISLm9wZW5yYS5ybC5Db21tYW5kEhIKCnNlc3Np",
+            "b25faWQYAyABKAkSGgoSY2hlY2tfZXZlbnRzX2V2ZXJ5GAQgASgFEhoKEmVu",
+            "YWJsZWRfaW50ZXJydXB0cxgFIAMoCSJEChRDcmVhdGVTZXNzaW9uUmVxdWVz",
+            "dBIQCghtYXBfbmFtZRgBIAEoCRIMCgRib3RzGAIgASgJEgwKBHNlZWQYAyAB",
+            "KAUiKwoVQ3JlYXRlU2Vzc2lvblJlc3BvbnNlEhIKCnNlc3Npb25faWQYASAB",
+            "KAkiKwoVRGVzdHJveVNlc3Npb25SZXF1ZXN0EhIKCnNlc3Npb25faWQYASAB",
+            "KAkiGAoWRGVzdHJveVNlc3Npb25SZXNwb25zZSrLAgoKQWN0aW9uVHlwZRIJ",
+            "CgVOT19PUBAAEggKBE1PVkUQARIPCgtBVFRBQ0tfTU9WRRACEgoKBkFUVEFD",
+            "SxADEggKBFNUT1AQBBILCgdIQVJWRVNUEAUSCQoFQlVJTEQQBhIJCgVUUkFJ",
+            "ThAHEgoKBkRFUExPWRAIEggKBFNFTEwQCRIKCgZSRVBBSVIQChISCg5QTEFD",
+            "RV9CVUlMRElORxALEhUKEUNBTkNFTF9QUk9EVUNUSU9OEAwSEwoPU0VUX1JB",
+            "TExZX1BPSU5UEA0SCQoFR1VBUkQQDhIOCgpTRVRfU1RBTkNFEA8SEwoPRU5U",
+            "RVJfVFJBTlNQT1JUEBASCgoGVU5MT0FEEBESDgoKUE9XRVJfRE9XThASEg8K",
+            "C1NFVF9QUklNQVJZEBMSDQoJU1VSUkVOREVSEBQSEAoMRkFTVF9BRFZBTkNF",
+            "EBUywQMKCFJMQnJpZGdlEkUKC0dhbWVTZXNzaW9uEhYub3BlbnJhLnJsLkFn",
+            "ZW50QWN0aW9uGhoub3BlbnJhLnJsLkdhbWVPYnNlcnZhdGlvbigBMAESOQoI",
+            "R2V0U3RhdGUSFy5vcGVucmEucmwuU3RhdGVSZXF1ZXN0GhQub3BlbnJhLnJs",
+            "LkdhbWVTdGF0ZRI+CgdPYnNlcnZlEhcub3BlbnJhLnJsLlN0YXRlUmVxdWVz",
+            "dBoaLm9wZW5yYS5ybC5HYW1lT2JzZXJ2YXRpb24SSAoLRmFzdEFkdmFuY2US",
+            "HS5vcGVucmEucmwuRmFzdEFkdmFuY2VSZXF1ZXN0Ghoub3BlbnJhLnJsLkdh",
+            "bWVPYnNlcnZhdGlvbhJSCg1DcmVhdGVTZXNzaW9uEh8ub3BlbnJhLnJsLkNy",
+            "ZWF0ZVNlc3Npb25SZXF1ZXN0GiAub3BlbnJhLnJsLkNyZWF0ZVNlc3Npb25S",
+            "ZXNwb25zZRJVCg5EZXN0cm95U2Vzc2lvbhIgLm9wZW5yYS5ybC5EZXN0cm95",
+            "U2Vzc2lvblJlcXVlc3QaIS5vcGVucmEucmwuRGVzdHJveVNlc3Npb25SZXNw",
+            "b25zZUIYqgIVT3BlblJBLk1vZHMuQ29tbW9uLlJMYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::OpenRA.Mods.Common.RL.ActionType), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -118,7 +118,7 @@ namespace OpenRA.Mods.Common.RL {
             new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.RlUnitInfo), global::OpenRA.Mods.Common.RL.RlUnitInfo.Parser, new[]{ "ActorId", "Type", "PosX", "PosY", "CellX", "CellY", "HpPercent", "IsIdle", "CurrentActivity", "Owner", "Ammo", "CanAttack", "Facing", "ExperienceLevel", "Stance", "Speed", "AttackRange", "PassengerCount", "IsBuilding" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.RlBuildingInfo), global::OpenRA.Mods.Common.RL.RlBuildingInfo.Parser, new[]{ "ActorId", "Type", "PosX", "PosY", "HpPercent", "Owner", "IsProducing", "ProductionProgress", "ProducingItem", "IsPowered", "IsRepairing", "SellValue", "RallyX", "RallyY", "PowerAmount", "CanProduce", "CellX", "CellY" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.RlProductionInfo), global::OpenRA.Mods.Common.RL.RlProductionInfo.Parser, new[]{ "QueueType", "Item", "Progress", "RemainingTicks", "RemainingCost", "Paused" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.RlMapInfo), global::OpenRA.Mods.Common.RL.RlMapInfo.Parser, new[]{ "Width", "Height", "MapName" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.RlMapInfo), global::OpenRA.Mods.Common.RL.RlMapInfo.Parser, new[]{ "Width", "Height", "MapName", "WaterCells" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.AgentAction), global::OpenRA.Mods.Common.RL.AgentAction.Parser, new[]{ "Commands" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.Command), global::OpenRA.Mods.Common.RL.Command.Parser, new[]{ "Action", "ActorId", "TargetActorId", "TargetX", "TargetY", "ItemType", "Queued", "Ticks" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::OpenRA.Mods.Common.RL.GameState), global::OpenRA.Mods.Common.RL.GameState.Parser, new[]{ "EpisodeId", "Tick", "Phase", "Winner", "PlayerCount", "PlayerFaction", "EnemyFaction" }, null, null, null, null),
@@ -4658,6 +4658,7 @@ namespace OpenRA.Mods.Common.RL {
       width_ = other.width_;
       height_ = other.height_;
       mapName_ = other.mapName_;
+      waterCells_ = other.waterCells_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4709,6 +4710,18 @@ namespace OpenRA.Mods.Common.RL {
       }
     }
 
+    /// <summary>Field number for the "water_cells" field.</summary>
+    public const int WaterCellsFieldNumber = 4;
+    private int waterCells_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int WaterCells {
+      get { return waterCells_; }
+      set {
+        waterCells_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4727,6 +4740,7 @@ namespace OpenRA.Mods.Common.RL {
       if (Width != other.Width) return false;
       if (Height != other.Height) return false;
       if (MapName != other.MapName) return false;
+      if (WaterCells != other.WaterCells) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4737,6 +4751,7 @@ namespace OpenRA.Mods.Common.RL {
       if (Width != 0) hash ^= Width.GetHashCode();
       if (Height != 0) hash ^= Height.GetHashCode();
       if (MapName.Length != 0) hash ^= MapName.GetHashCode();
+      if (WaterCells != 0) hash ^= WaterCells.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4767,6 +4782,10 @@ namespace OpenRA.Mods.Common.RL {
         output.WriteRawTag(26);
         output.WriteString(MapName);
       }
+      if (WaterCells != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(WaterCells);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4789,6 +4808,10 @@ namespace OpenRA.Mods.Common.RL {
         output.WriteRawTag(26);
         output.WriteString(MapName);
       }
+      if (WaterCells != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(WaterCells);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -4807,6 +4830,9 @@ namespace OpenRA.Mods.Common.RL {
       }
       if (MapName.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(MapName);
+      }
+      if (WaterCells != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(WaterCells);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4828,6 +4854,9 @@ namespace OpenRA.Mods.Common.RL {
       }
       if (other.MapName.Length != 0) {
         MapName = other.MapName;
+      }
+      if (other.WaterCells != 0) {
+        WaterCells = other.WaterCells;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4860,6 +4889,10 @@ namespace OpenRA.Mods.Common.RL {
             MapName = input.ReadString();
             break;
           }
+          case 32: {
+            WaterCells = input.ReadInt32();
+            break;
+          }
         }
       }
     #endif
@@ -4889,6 +4922,10 @@ namespace OpenRA.Mods.Common.RL {
           }
           case 26: {
             MapName = input.ReadString();
+            break;
+          }
+          case 32: {
+            WaterCells = input.ReadInt32();
             break;
           }
         }
