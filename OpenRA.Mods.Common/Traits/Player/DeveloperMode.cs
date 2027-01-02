@@ -11,7 +11,6 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using OpenRA.Mods.Common.LoadScreens;
 using OpenRA.Primitives;
 using OpenRA.Traits;
 
@@ -133,7 +132,6 @@ namespace OpenRA.Mods.Common.Traits
 			Enabled = self.World.LobbyInfo.NonBotPlayers.Count() == 1 || self.World.LobbyInfo.GlobalSettings
 				.OptionOrDefault("cheats", info.CheckboxEnabled);
 
-			invincible = Game.ModData.LoadScreen is BlankLoadScreen { Launch: var launch } && launch.DevBot == self.Owner.InternalName;
 			Log.Write("debug", $"{self.Owner.InternalName}: Developer mode enabled={Enabled} invincible={invincible}");
 		}
 
