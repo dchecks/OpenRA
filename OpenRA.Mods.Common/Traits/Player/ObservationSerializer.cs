@@ -58,6 +58,7 @@ namespace OpenRA.Mods.Common.Traits
 
 		const string WaterTerrainType = "Water";
 		int? waterCells;
+		CPos[] spawnPoints;
 
 		public RLProto.GameObservation Serialize(int tick)
 		{
@@ -97,6 +98,7 @@ namespace OpenRA.Mods.Common.Traits
 				economy.Cash = resources.Cash;
 				economy.Ore = resources.Resources;
 				economy.ResourceCapacity = resources.ResourceCapacity;
+				economy.Earned = resources.Earned;
 			}
 
 			var power = player.PlayerActor.TraitOrDefault<PowerManager>();
@@ -430,12 +432,17 @@ namespace OpenRA.Mods.Common.Traits
 		RLProto.RlMapInfo SerializeMapInfo()
 		{
 			waterCells ??= world.Map.AllCells.Count(cell => world.Map.GetTerrainInfo(cell).Type == WaterTerrainType);
+			spawnPoints ??= world.Map.ActorDefinitions
+				.Where(d => d.Value.Value == "mpspawn")
+				.Select(d => new ActorReference(d.Value.Value, d.Value.ToDictionary()).Get<LocationInit>().Value)
+				.ToArray();
 			return new RLProto.RlMapInfo
 			{
 				Width = world.Map.MapSize.X,
 				Height = world.Map.MapSize.Y,
 				MapName = world.Map.Title ?? "",
 				WaterCells = waterCells.Value,
+				SpawnPoints = { spawnPoints.Select(cell => new RLProto.RlCell { X = cell.X, Y = cell.Y }) },
 			};
 		}
 
