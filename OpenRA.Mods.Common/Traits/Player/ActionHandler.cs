@@ -234,7 +234,7 @@ namespace OpenRA.Mods.Common.Traits
 			if (subject == null || subject.IsDead || !subject.IsInWorld)
 				return null;
 
-			return new Order("RepairBuilding", subject, false) { IsImmediate = true };
+			return new Order("RepairBuilding", player.PlayerActor, Target.FromActor(subject), false);
 		}
 
 		Order CreatePlaceBuildingOrder(RLProto.Command cmd)
